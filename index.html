@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>XENON MARKET — Premium Game Account Marketplace</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #12121a;
+  --bg3: #1a1a25;
+  --card: rgba(255,255,255,0.04);
+  --card-hover: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(139,92,246,0.3);
+  --text: #f0f0f5;
+  --text2: #a0a0b0;
+  --text3: #6b6b80;
+  --purple: #8b5cf6;
+  --purple2: #a78bfa;
+  --blue: #3b82f6;
+  --cyan: #06b6d4;
+  --green: #10b981;
+  --red: #ef4444;
+  --orange: #f59e0b;
+  --pink: #ec4899;
+  --gradient: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  --gradient2: linear-gradient(135deg, #8b5cf6, #ec4899);
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --nav-h: 64px;
+  --bottom-nav-h: 64px;
+  --sidebar-w: 260px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--purple); border-radius:3px; }
+img { max-width:100%; display:block; }
+a { color:inherit; text-decoration:none; }
+button { font-family:inherit; cursor:pointer; border:none; outline:none; }
+input, select, textarea { font-family:inherit; outline:none; }
+.hidden { display:none !important; }
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:10px 20px; border-radius:12px; font-weight:600; font-size:14px;
+  transition: all 0.25s ease; white-space:nowrap;
+}
+.btn-primary {
+  background: var(--gradient); color:#fff;
+  box-shadow: 0 4px 20px rgba(139,92,246,0.35);
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 28px rgba(139,92,246,0.5); }
+.btn-secondary {
+  background: var(--card); color:var(--text); border:1px solid var(--border);
+}
+.btn-secondary:hover { background:var(--card-hover); border-color:var(--purple); }
+.btn-danger { background:rgba(239,68,68,0.15); color:var(--red); border:1px solid rgba(239,68,68,0.3); }
+.btn-danger:hover { background:rgba(239,68,68,0.25); }
+.btn-success { background:rgba(16,185,129,0.15); color:var(--green); border:1px solid rgba(16,185,129,0.3); }
+.btn-sm { padding:6px 12px; font-size:12px; border-radius:8px; }
+.btn-icon {
+  width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:var(--card); border:1px solid var(--border); color:var(--text); font-size:18px;
+  transition:all 0.2s;
+}
+.btn-icon:hover { background:var(--card-hover); border-color:var(--purple); color:var(--purple2); }
+.badge {
+  display:inline-flex; align-items:center; padding:3px 10px; border-radius:20px;
+  font-size:11px; font-weight:700; letter-spacing:0.3px;
+}
+.badge-discount { background:var(--red); color:#fff; }
+.badge-available { background:rgba(16,185,129,0.2); color:var(--green); }
+.badge-sold { background:rgba(107,107,128,0.3); color:var(--text3); }
+.badge-new { background:var(--blue); color:#fff; }
+.badge-hot { background:var(--orange); color:#fff; }
+.input-group { margin-bottom:16px; }
+.input-group label { display:block; font-size:13px; color:var(--text2); margin-bottom:6px; font-weight:500; }
+.input-group input, .input-group select, .input-group textarea {
+  width:100%; padding:12px 16px; border-radius:12px;
+  background:var(--bg3); border:1px solid var(--border); color:var(--text);
+  font-size:14px; transition:border 0.2s;
+}
+.input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+  border-color:var(--purple);
+}
+.input-group textarea { min-height:100px; resize:vertical; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:600px){ .form-row{ grid-template-columns:1fr; } }
+
+/* ===== LOADING ===== */
+#loading-screen {
+  position:fixed; inset:0; z-index:9999; background:var(--bg);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px;
+}
+.loader {
+  width:56px; height:56px; border:3px solid var(--border);
+  border-top-color:var(--purple); border-radius:50%;
+  animation:spin 0.8s linear infinite;
+}
+@keyframes spin { to{ transform:rotate(360deg); } }
+.loading-logo {
+  font-size:28px; font-weight:800; background:var(--gradient);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  letter-spacing:2px;
+}
+
+/* ===== TOAST ===== */
+#toast-container {
+  position:fixed; top:20px; right:20px; z-index:10000;
+  display:flex; flex-direction:column; gap:10px; pointer-events:none;
+}
+.toast {
+  padding:14px 20px; border-radius:12px; background:var(--bg3);
+  border:1px solid var(--border); box-shadow:var(--shadow);
+  display:flex; align-items:center; gap:12px; min-width:280px;
+  animation:slideIn 0.3s ease; pointer-events:auto;
+}
+.toast.success { border-color:rgba(16,185,129,0.4); }
+.toast.error { border-color:rgba(239,68,68,0.4); }
+.toast.info { border-color:rgba(59,130,246,0.4); }
+@keyframes slideIn { from{ transform:translateX(100%); opacity:0; } to{ transform:none; opacity:1; } }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h);
+  z-index:1000; display:flex; align-items:center; padding:0 20px; gap:16px;
+  background:rgba(10,10,15,0.85); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo {
+  font-size:20px; font-weight:800; background:var(--gradient);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  letter-spacing:1px; white-space:nowrap; cursor:pointer;
+}
+.nav-search {
+  flex:1; max-width:480px; position:relative;
+}
+.nav-search input {
+  width:100%; padding:10px 16px 10px 42px; border-radius:12px;
+  background:var(--bg3); border:1px solid var(--border); color:var(--text); font-size:14px;
+}
+.nav-search input:focus { border-color:var(--purple); }
+.nav-search .search-icon {
+  position:absolute; left:14px; top:50%; transform:translateY(-50%);
+  color:var(--text3); font-size:16px; pointer-events:none;
+}
+.nav-actions { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-user {
+  display:flex; align-items:center; gap:8px; padding:6px 12px;
+  border-radius:12px; background:var(--card); border:1px solid var(--border);
+  cursor:pointer; transition:all 0.2s;
+}
+.nav-user:hover { border-color:var(--purple); }
+.nav-user img { width:28px; height:28px; border-radius:50%; object-fit:cover; }
+.nav-user span { font-size:13px; font-weight:600; max-width:100px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* ===== BOTTOM NAV (Mobile) ===== */
+.bottom-nav {
+  position:fixed; bottom:0; left:0; right:0; height:var(--bottom-nav-h);
+  z-index:1000; display:none; background:rgba(10,10,15,0.92);
+  backdrop-filter:blur(20px); border-top:1px solid var(--border);
+  justify-content:space-around; align-items:center; padding:0 8px;
+}
+.bottom-nav-item {
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:8px 12px; border-radius:12px; color:var(--text3);
+  font-size:11px; font-weight:500; transition:all 0.2s; cursor:pointer;
+  background:none; border:none;
+}
+.bottom-nav-item.active { color:var(--purple2); }
+.bottom-nav-item .icon { font-size:22px; }
+@media(max-width:768px){
+  .bottom-nav { display:flex; }
+  .navbar .nav-actions .btn { display:none; }
+  .navbar .nav-search { max-width:none; }
+  body { padding-bottom:var(--bottom-nav-h); }
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main-content {
+  padding-top:calc(var(--nav-h) + 16px);
+  padding-bottom:24px;
+  min-height:100vh;
+}
+.container { max-width:1200px; margin:0 auto; padding:0 16px; }
+.section { margin-bottom:40px; }
+.section-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:20px; flex-wrap:wrap; gap:12px;
+}
+.section-title {
+  font-size:22px; font-weight:700; display:flex; align-items:center; gap:10px;
+}
+.section-title .icon { font-size:24px; }
+
+/* ===== HERO BANNER ===== */
+.hero {
+  position:relative; border-radius:var(--radius); overflow:hidden;
+  background:var(--gradient); padding:40px 32px; margin-bottom:32px;
+  min-height:200px; display:flex; align-items:center;
+}
+.hero-content { position:relative; z-index:2; max-width:500px; }
+.hero h1 { font-size:32px; font-weight:800; margin-bottom:8px; line-height:1.2; }
+.hero p { font-size:15px; opacity:0.9; margin-bottom:20px; }
+.hero-stats {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px;
+}
+.hero-stat {
+  background:rgba(255,255,255,0.12); border-radius:12px; padding:16px;
+  text-align:center; backdrop-filter:blur(8px);
+}
+.hero-stat .num { font-size:24px; font-weight:800; }
+.hero-stat .label { font-size:12px; opacity:0.8; margin-top:2px; }
+@media(max-width:600px){
+  .hero { padding:28px 20px; }
+  .hero h1 { font-size:24px; }
+  .hero-stats { grid-template-columns:repeat(3,1fr); gap:8px; }
+  .hero-stat { padding:12px 8px; }
+  .hero-stat .num { font-size:18px; }
+}
+
+/* ===== CATEGORY GRID ===== */
+.cat-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+}
+.cat-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:24px 16px; text-align:center; cursor:pointer; transition:all 0.3s;
+  position:relative; overflow:hidden;
+}
+.cat-card:hover {
+  transform:translateY(-4px); border-color:var(--purple);
+  box-shadow:0 12px 40px rgba(139,92,246,0.2);
+}
+.cat-card .cat-icon { font-size:40px; margin-bottom:12px; }
+.cat-card .cat-name { font-weight:700; font-size:15px; margin-bottom:4px; }
+.cat-card .cat-count { font-size:12px; color:var(--text3); }
+@media(max-width:768px){ .cat-grid{ grid-template-columns:repeat(2,1fr); } }
+@media(max-width:400px){ .cat-grid{ grid-template-columns:1fr 1fr; gap:10px; } }
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px;
+}
+@media(max-width:600px){
+  .product-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+}
+.product-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  overflow:hidden; cursor:pointer; transition:all 0.3s; position:relative;
+}
+.product-card:hover {
+  transform:translateY(-4px); border-color:var(--border2);
+  box-shadow:0 12px 40px rgba(0,0,0,0.3);
+}
+.product-card .img-wrap {
+  position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--bg3);
+}
+.product-card .img-wrap img {
+  width:100%; height:100%; object-fit:cover; transition:transform 0.4s;
+}
+.product-card:hover .img-wrap img { transform:scale(1.05); }
+.product-card .badges {
+  position:absolute; top:10px; left:10px; display:flex; flex-direction:column; gap:4px;
+}
+.product-card .fav-btn {
+  position:absolute; top:10px; right:10px; width:32px; height:32px;
+  border-radius:50%; background:rgba(0,0,0,0.5); border:none;
+  display:flex; align-items:center; justify-content:center; color:#fff;
+  font-size:14px; transition:all 0.2s; cursor:pointer;
+}
+.product-card .fav-btn.active { color:var(--red); }
+.product-card .fav-btn:hover { background:rgba(0,0,0,0.7); }
+.product-card .body { padding:14px; }
+.product-card .game-tag {
+  font-size:11px; color:var(--purple2); font-weight:600; margin-bottom:4px;
+  text-transform:uppercase; letter-spacing:0.5px;
+}
+.product-card .name {
+  font-size:14px; font-weight:600; margin-bottom:8px;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  min-height:42px;
+}
+.product-card .price-row { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.product-card .price { font-size:16px; font-weight:800; color:var(--purple2); }
+.product-card .old-price { font-size:12px; color:var(--text3); text-decoration:line-through; }
+.product-card .meta {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:10px; font-size:11px; color:var(--text3);
+}
+.product-card.sold { opacity:0.6; }
+.product-card.sold::after {
+  content:'TERJUAL'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-15deg);
+  background:rgba(0,0,0,0.8); color:#fff; padding:8px 20px; border-radius:8px;
+  font-weight:800; font-size:14px; letter-spacing:2px; z-index:2;
+}
+
+/* ===== SKELETON ===== */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg3) 25%, var(--bg2) 50%, var(--bg3) 75%);
+  background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:8px;
+}
+@keyframes shimmer { 0%{ background-position:200% 0; } 100%{ background-position:-200% 0; } }
+.skeleton-card { height:280px; border-radius:var(--radius); }
+
+/* ===== FILTERS ===== */
+.filter-bar {
+  display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;
+  padding:16px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+}
+.filter-bar select, .filter-bar input {
+  padding:8px 12px; border-radius:10px; background:var(--bg3);
+  border:1px solid var(--border); color:var(--text); font-size:13px;
+}
+.filter-bar select:focus, .filter-bar input:focus { border-color:var(--purple); }
+
+/* ===== DETAIL PAGE ===== */
+.detail-layout {
+  display:grid; grid-template-columns:1fr 1fr; gap:32px;
+}
+@media(max-width:900px){ .detail-layout{ grid-template-columns:1fr; } }
+.detail-gallery { position:relative; }
+.detail-main-img {
+  width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:var(--radius);
+  background:var(--bg3); cursor:zoom-in;
+}
+.detail-thumbs {
+  display:flex; gap:8px; margin-top:12px; overflow-x:auto; padding-bottom:4px;
+}
+.detail-thumbs img {
+  width:72px; height:52px; object-fit:cover; border-radius:8px;
+  border:2px solid transparent; cursor:pointer; flex-shrink:0;
+}
+.detail-thumbs img.active { border-color:var(--purple); }
+.detail-info h1 { font-size:24px; font-weight:700; margin-bottom:8px; }
+.detail-price { font-size:28px; font-weight:800; color:var(--purple2); margin:12px 0; }
+.detail-old-price { font-size:16px; color:var(--text3); text-decoration:line-through; margin-left:8px; }
+.detail-specs {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px; margin:20px 0;
+}
+.detail-specs h3 { font-size:15px; margin-bottom:12px; color:var(--purple2); }
+.spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.spec-item { font-size:13px; }
+.spec-item .label { color:var(--text3); }
+.spec-item .value { font-weight:600; }
+.detail-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.seller-info {
+  display:flex; align-items:center; gap:12px; padding:16px;
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  margin-top:20px;
+}
+.seller-info img { width:48px; height:48px; border-radius:50%; object-fit:cover; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,0.7);
+  display:flex; align-items:center; justify-content:center; padding:16px;
+  backdrop-filter:blur(4px); animation:fadeIn 0.2s;
+}
+@keyframes fadeIn { from{ opacity:0; } to{ opacity:1; } }
+.modal {
+  background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius);
+  width:100%; max-width:480px; max-height:90vh; overflow-y:auto;
+  box-shadow:var(--shadow); animation:scaleIn 0.25s ease;
+}
+@keyframes scaleIn { from{ transform:scale(0.95); opacity:0; } to{ transform:none; opacity:1; } }
+.modal-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 24px; border-bottom:1px solid var(--border);
+}
+.modal-header h2 { font-size:18px; font-weight:700; }
+.modal-close {
+  width:32px; height:32px; border-radius:8px; background:var(--card);
+  border:1px solid var(--border); color:var(--text2); font-size:18px;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.modal-close:hover { color:var(--red); border-color:var(--red); }
+.modal-body { padding:24px; }
+.modal-footer {
+  padding:16px 24px; border-top:1px solid var(--border);
+  display:flex; justify-content:flex-end; gap:10px;
+}
+.modal-lg { max-width:720px; }
+
+/* ===== AUTH PAGES ===== */
+.auth-page {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:24px; background:var(--bg);
+}
+.auth-card {
+  width:100%; max-width:400px; background:var(--bg2);
+  border:1px solid var(--border); border-radius:var(--radius); padding:32px;
+  box-shadow:var(--shadow);
+}
+.auth-card .logo {
+  text-align:center; font-size:24px; font-weight:800; margin-bottom:8px;
+  background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.auth-card .subtitle { text-align:center; color:var(--text3); font-size:13px; margin-bottom:28px; }
+.auth-tabs { display:flex; gap:4px; margin-bottom:24px; background:var(--bg3); border-radius:12px; padding:4px; }
+.auth-tab {
+  flex:1; padding:10px; text-align:center; border-radius:10px; font-weight:600;
+  font-size:14px; color:var(--text3); cursor:pointer; transition:all 0.2s; border:none; background:none;
+}
+.auth-tab.active { background:var(--purple); color:#fff; }
+
+/* ===== ADMIN ===== */
+.admin-layout { display:flex; min-height:100vh; }
+.admin-sidebar {
+  width:var(--sidebar-w); background:var(--bg2); border-right:1px solid var(--border);
+  position:fixed; top:0; left:0; bottom:0; z-index:100; overflow-y:auto;
+  transition:transform 0.3s;
+}
+.admin-sidebar.closed { transform:translateX(-100%); }
+.admin-logo {
+  padding:20px; font-size:18px; font-weight:800;
+  background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  border-bottom:1px solid var(--border);
+}
+.admin-nav { padding:12px; }
+.admin-nav-item {
+  display:flex; align-items:center; gap:12px; padding:12px 16px;
+  border-radius:12px; color:var(--text2); font-size:14px; font-weight:500;
+  cursor:pointer; transition:all 0.2s; border:none; background:none; width:100%; text-align:left;
+}
+.admin-nav-item:hover { background:var(--card); color:var(--text); }
+.admin-nav-item.active { background:rgba(139,92,246,0.15); color:var(--purple2); }
+.admin-nav-item .icon { font-size:18px; width:24px; text-align:center; }
+.admin-main {
+  flex:1; margin-left:var(--sidebar-w); padding:24px;
+  transition:margin 0.3s; min-height:100vh;
+}
+.admin-main.full { margin-left:0; }
+.admin-topbar {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;
+}
+.admin-topbar h1 { font-size:22px; font-weight:700; }
+.stat-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; margin-bottom:32px;
+}
+.stat-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px; transition:all 0.2s;
+}
+.stat-card:hover { border-color:var(--purple); }
+.stat-card .label { font-size:12px; color:var(--text3); margin-bottom:6px; }
+.stat-card .value { font-size:24px; font-weight:800; }
+.stat-card .change { font-size:11px; color:var(--green); margin-top:4px; }
+.admin-table-wrap { overflow-x:auto; border-radius:var(--radius); border:1px solid var(--border); }
+.admin-table {
+  width:100%; border-collapse:collapse; font-size:13px;
+}
+.admin-table th, .admin-table td {
+  padding:12px 16px; text-align:left; border-bottom:1px solid var(--border);
+}
+.admin-table th {
+  background:var(--bg3); color:var(--text2); font-weight:600; font-size:12px;
+  text-transform:uppercase; letter-spacing:0.5px; white-space:nowrap;
+}
+.admin-table tr:hover td { background:var(--card); }
+.admin-table img { width:48px; height:36px; object-fit:cover; border-radius:6px; }
+.admin-menu-btn {
+  display:none; width:40px; height:40px; border-radius:12px;
+  background:var(--card); border:1px solid var(--border); color:var(--text);
+  font-size:20px; align-items:center; justify-content:center; cursor:pointer;
+}
+@media(max-width:900px){
+  .admin-sidebar { transform:translateX(-100%); }
+  .admin-sidebar.open { transform:translateX(0); }
+  .admin-main { margin-left:0; }
+  .admin-menu-btn { display:flex; }
+  .admin-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:99;
+  }
+}
+
+/* ===== PROFILE ===== */
+.profile-header {
+  display:flex; align-items:center; gap:20px; padding:24px;
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  margin-bottom:24px; flex-wrap:wrap;
+}
+.profile-avatar {
+  width:80px; height:80px; border-radius:50%; object-fit:cover;
+  border:3px solid var(--purple);
+}
+.profile-tabs {
+  display:flex; gap:4px; margin-bottom:20px; overflow-x:auto;
+  background:var(--bg3); border-radius:12px; padding:4px;
+}
+.profile-tab {
+  padding:10px 18px; border-radius:10px; font-weight:600; font-size:13px;
+  color:var(--text3); cursor:pointer; white-space:nowrap; border:none; background:none;
+  transition:all 0.2s;
+}
+.profile-tab.active { background:var(--purple); color:#fff; }
+
+/* ===== FAQ ===== */
+.faq-item {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius-sm);
+  margin-bottom:10px; overflow:hidden;
+}
+.faq-q {
+  padding:16px 20px; font-weight:600; font-size:14px; cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.faq-q:hover { color:var(--purple2); }
+.faq-a {
+  padding:0 20px 16px; font-size:13px; color:var(--text2); display:none;
+}
+.faq-item.open .faq-a { display:block; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background:var(--bg2); border-top:1px solid var(--border);
+  padding:48px 16px 32px; margin-top:48px;
+}
+.footer-grid {
+  max-width:1200px; margin:0 auto; display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr; gap:32px;
+}
+.footer h4 { font-size:14px; font-weight:700; margin-bottom:16px; color:var(--purple2); }
+.footer p, .footer a { font-size:13px; color:var(--text3); line-height:1.8; }
+.footer a:hover { color:var(--purple2); }
+.footer-bottom {
+  max-width:1200px; margin:32px auto 0; padding-top:24px;
+  border-top:1px solid var(--border); text-align:center;
+  font-size:12px; color:var(--text3);
+}
+@media(max-width:768px){
+  .footer-grid { grid-template-columns:1fr 1fr; gap:24px; }
+}
+@media(max-width:480px){
+  .footer-grid { grid-template-columns:1fr; }
+}
+
+/* ===== SECURITY BANNER ===== */
+.security-banner {
+  background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25);
+  border-radius:var(--radius); padding:20px; margin:32px 0;
+  display:flex; gap:16px; align-items:flex-start;
+}
+.security-banner .icon { font-size:28px; flex-shrink:0; }
+.security-banner h3 { font-size:15px; margin-bottom:4px; color:var(--green); }
+.security-banner p { font-size:13px; color:var(--text2); }
+
+/* ===== PAYMENT ===== */
+.payment-methods { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+.pay-method {
+  padding:16px; border:2px solid var(--border); border-radius:12px;
+  text-align:center; cursor:pointer; transition:all 0.2s;
+}
+.pay-method:hover, .pay-method.active { border-color:var(--purple); background:rgba(139,92,246,0.1); }
+.pay-method .icon { font-size:28px; margin-bottom:6px; }
+.pay-method .name { font-size:13px; font-weight:600; }
+
+/* ===== UPLOAD AREA ===== */
+.upload-area {
+  border:2px dashed var(--border); border-radius:var(--radius); padding:32px;
+  text-align:center; cursor:pointer; transition:all 0.2s; background:var(--bg3);
+}
+.upload-area:hover, .upload-area.dragover {
+  border-color:var(--purple); background:rgba(139,92,246,0.08);
+}
+.upload-area .icon { font-size:40px; margin-bottom:8px; color:var(--text3); }
+.upload-preview {
+  display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;
+}
+.upload-preview .item {
+  position:relative; width:80px; height:60px; border-radius:8px; overflow:hidden;
+}
+.upload-preview .item img { width:100%; height:100%; object-fit:cover; }
+.upload-preview .item .remove {
+  position:absolute; top:2px; right:2px; width:20px; height:20px;
+  border-radius:50%; background:var(--red); color:#fff; font-size:12px;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; border:none;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align:center; padding:60px 20px; color:var(--text3);
+}
+.empty-state .icon { font-size:48px; margin-bottom:12px; opacity:0.5; }
+.empty-state h3 { font-size:18px; color:var(--text2); margin-bottom:8px; }
+
+/* ===== BACK TO TOP ===== */
+#back-to-top {
+  position:fixed; bottom:80px; right:20px; width:44px; height:44px;
+  border-radius:50%; background:var(--purple); color:#fff; font-size:20px;
+  display:none; align-items:center; justify-content:center; cursor:pointer;
+  box-shadow:0 4px 20px rgba(139,92,246,0.4); z-index:900; border:none;
+  transition:all 0.2s;
+}
+#back-to-top:hover { transform:translateY(-2px); }
+#back-to-top.show { display:flex; }
+
+/* ===== LIGHT MODE ===== */
+body.light {
+  --bg:#f5f5fa; --bg2:#ffffff; --bg3:#eeeef5;
+  --card:rgba(0,0,0,0.03); --card-hover:rgba(0,0,0,0.06);
+  --border:rgba(0,0,0,0.08); --text:#1a1a2e; --text2:#4a4a60; --text3:#8a8a9a;
+}
+body.light .navbar, body.light .bottom-nav {
+  background:rgba(255,255,255,0.9);
+}
+body.light .hero { background:var(--gradient); color:#fff; }
+body.light .hero * { color:#fff; }
+
+/* ===== PAGINATION ===== */
+.pagination {
+  display:flex; justify-content:center; gap:6px; margin-top:24px; flex-wrap:wrap;
+}
+.pagination button {
+  width:36px; height:36px; border-radius:10px; background:var(--card);
+  border:1px solid var(--border); color:var(--text); font-size:13px; font-weight:600;
+  cursor:pointer; transition:all 0.2s;
+}
+.pagination button:hover, .pagination button.active {
+  background:var(--purple); border-color:var(--purple); color:#fff;
+}
+
+/* ===== ORDER STATUS ===== */
+.status-badge {
+  display:inline-block; padding:4px 10px; border-radius:20px;
+  font-size:11px; font-weight:700;
+}
+.status-pending { background:rgba(245,158,11,0.2); color:var(--orange); }
+.status-confirmed { background:rgba(59,130,246,0.2); color:var(--blue); }
+.status-processing { background:rgba(139,92,246,0.2); color:var(--purple2); }
+.status-completed { background:rgba(16,185,129,0.2); color:var(--green); }
+.status-cancelled { background:rgba(239,68,68,0.2); color:var(--red); }
+.status-refund { background:rgba(107,107,128,0.3); color:var(--text3); }
+
+/* ===== CHART PLACEHOLDER ===== */
+.chart-box {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px; height:260px; display:flex; align-items:flex-end; gap:8px;
+  margin-bottom:24px;
+}
+.chart-bar {
+  flex:1; background:var(--gradient); border-radius:6px 6px 0 0;
+  transition:height 0.5s; min-width:20px; position:relative;
+}
+.chart-bar span {
+  position:absolute; bottom:-20px; left:50%; transform:translateX(-50%);
+  font-size:10px; color:var(--text3); white-space:nowrap;
+}
+
+/* ===== MISC ===== */
+.page { display:none; }
+.page.active { display:block; }
+.warning-box {
+  background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3);
+  border-radius:12px; padding:16px; margin:16px 0; font-size:13px; color:var(--orange);
+}
+.tabs-row { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+.tab-btn {
+  padding:8px 16px; border-radius:20px; font-size:13px; font-weight:600;
+  background:var(--card); border:1px solid var(--border); color:var(--text2);
+  cursor:pointer; transition:all 0.2s;
+}
+.tab-btn.active, .tab-btn:hover { background:var(--purple); border-color:var(--purple); color:#fff; }
+</style>
+</head>
+<body>
+<!-- LOADING -->
+<div id="loading-screen">
+  <div class="loading-logo">XENON MARKET</div>
+  <div class="loader"></div>
+  <div style="color:var(--text3);font-size:13px;">Memuat marketplace...</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo" onclick="navigate('home')">XENON MARKET</div>
+  <div class="nav-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="global-search" placeholder="Cari akun, ID, game..." oninput="handleSearch(this.value)">
+  </div>
+  <div class="nav-actions">
+    <button class="btn-icon" onclick="toggleTheme()" title="Tema">🌓</button>
+    <button class="btn-icon" onclick="navigate('wishlist')" title="Wishlist">❤️</button>
+    <button class="btn btn-secondary btn-sm" id="btn-login" onclick="navigate('login')">Login</button>
+    <button class="btn btn-primary btn-sm" id="btn-register" onclick="navigate('login');setAuthTab('register')">Daftar</button>
+    <div class="nav-user hidden" id="nav-user" onclick="navigate('profile')">
+      <img id="nav-avatar" src="" alt="">
+      <span id="nav-username"></span>
+    </div>
+  </div>
+</nav>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="bottom-nav-item active" data-page="home" onclick="navigate('home')">
+    <span class="icon">🏠</span> Beranda
+  </button>
+  <button class="bottom-nav-item" data-page="catalog" onclick="navigate('catalog')">
+    <span class="icon">🎮</span> Katalog
+  </button>
+  <button class="bottom-nav-item" data-page="wishlist" onclick="navigate('wishlist')">
+    <span class="icon">❤️</span> Favorit
+  </button>
+  <button class="bottom-nav-item" data-page="orders" onclick="navigate('orders')">
+    <span class="icon">📦</span> Pesanan
+  </button>
+  <button class="bottom-nav-item" data-page="profile" onclick="navigate('profile')">
+    <span class="icon">👤</span> Profil
+  </button>
+</nav>
+
+<!-- ==================== PAGES ==================== -->
+<main class="main-content" id="main-content">
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Akun Game Premium Terpercaya</h1>
+        <p>Beli & jual akun Free Fire, MLBB, PUBG Mobile, Genshin Impact dengan aman. Transaksi dijamin, akun terverifikasi.</p>
+        <button class="btn btn-primary" onclick="navigate('catalog')">Jelajahi Katalog →</button>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num" id="stat-products">0</div><div class="label">Akun Tersedia</div></div>
+          <div class="hero-stat"><div class="num" id="stat-orders">0</div><div class="label">Transaksi</div></div>
+          <div class="hero-stat"><div class="num" id="stat-users">0</div><div class="label">Pengguna</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">🎯</span> Kategori Game</h2>
+      </div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">✨</span> Produk Terbaru</h2>
+        <button class="btn btn-secondary btn-sm" onclick="navigate('catalog')">Lihat Semua</button>
+      </div>
+      <div class="product-grid" id="home-newest"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">🔥</span> Paling Populer</h2>
+      </div>
+      <div class="product-grid" id="home-popular"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">🏷️</span> Diskon Spesial</h2>
+      </div>
+      <div class="product-grid" id="home-discount"></div>
+    </div>
+
+    <div class="security-banner">
+      <div class="icon">🛡️</div>
+      <div>
+        <h3>Transaksi Aman & Terpercaya</h3>
+        <p>Semua akun diverifikasi admin. Sistem escrow melindungi pembeli & penjual. Kredensial akun hanya diberikan setelah pembayaran dikonfirmasi. Kami tidak pernah meminta password email pribadi Anda.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">❓</span> FAQ</h2>
+      </div>
+      <div id="faq-list"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>XENON MARKET</h4>
+        <p>Marketplace akun game premium terpercaya. Free Fire, Mobile Legends, PUBG Mobile, Genshin Impact.</p>
+        <p style="margin-top:12px;">⚠️ Jual beli akun memiliki risiko. Pastikan memahami syarat & ketentuan.</p>
+      </div>
+      <div>
+        <h4>Kategori</h4>
+        <a href="#" onclick="filterByCategory('ff');return false;">Free Fire</a><br>
+        <a href="#" onclick="filterByCategory('mlbb');return false;">Mobile Legends</a><br>
+        <a href="#" onclick="filterByCategory('pubg');return false;">PUBG Mobile</a><br>
+        <a href="#" onclick="filterByCategory('genshin');return false;">Genshin Impact</a>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <a href="#" onclick="navigate('terms');return false;">Syarat & Ketentuan</a><br>
+        <a href="#" onclick="navigate('privacy');return false;">Kebijakan Privasi</a><br>
+        <a href="#" onclick="navigate('refund');return false;">Kebijakan Refund</a><br>
+        <a href="#" onclick="openWhatsApp();return false;">Hubungi Admin</a>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <p>WhatsApp: <span id="footer-wa">+62 812-0000-0000</span></p>
+        <p>Email: support@xenonmarket.id</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2024–2026 XENON MARKET. Demo Frontend. Data disimpan lokal di browser Anda.
+    </div>
+  </footer>
+</div>
+
+<!-- CATALOG -->
+<div class="page" id="page-catalog">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎮</span> Katalog Akun</h2>
+    </div>
+    <div class="tabs-row" id="cat-tabs">
+      <button class="tab-btn active" data-cat="all" onclick="filterByCategory('all')">Semua</button>
+      <button class="tab-btn" data-cat="ff" onclick="filterByCategory('ff')">Free Fire</button>
+      <button class="tab-btn" data-cat="mlbb" onclick="filterByCategory('mlbb')">MLBB</button>
+      <button class="tab-btn" data-cat="pubg" onclick="filterByCategory('pubg')">PUBG</button>
+      <button class="tab-btn" data-cat="genshin" onclick="filterByCategory('genshin')">Genshin</button>
+    </div>
+    <div class="filter-bar">
+      <select id="filter-sort" onchange="applyFilters()">
+        <option value="newest">Terbaru</option>
+        <option value="price-asc">Harga Termurah</option>
+        <option value="price-desc">Harga Tertinggi</option>
+        <option value="popular">Terpopuler</option>
+      </select>
+      <select id="filter-status" onchange="applyFilters()">
+        <option value="all">Semua Status</option>
+        <option value="available">Tersedia</option>
+        <option value="sold">Terjual</option>
+      </select>
+      <input type="number" id="filter-price-min" placeholder="Harga Min" onchange="applyFilters()" style="width:110px">
+      <input type="number" id="filter-price-max" placeholder="Harga Max" onchange="applyFilters()" style="width:110px">
+      <input type="text" id="filter-rank" placeholder="Rank..." oninput="applyFilters()" style="width:120px">
+    </div>
+    <div class="product-grid" id="catalog-grid"></div>
+    <div class="pagination" id="catalog-pagination"></div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div class="page" id="page-detail">
+  <div class="container">
+    <button class="btn btn-secondary btn-sm" onclick="history.back()" style="margin-bottom:16px">← Kembali</button>
+    <div class="detail-layout" id="detail-content"></div>
+  </div>
+</div>
+
+<!-- LOGIN / REGISTER -->
+<div class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="logo">XENON MARKET</div>
+      <div class="subtitle">Masuk atau buat akun pembeli</div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="setAuthTab('login')">Login</button>
+        <button class="auth-tab" id="tab-register" onclick="setAuthTab('register')">Daftar</button>
+      </div>
+      <form id="auth-form" onsubmit="handleAuth(event)">
+        <div class="input-group" id="reg-name-group" style="display:none">
+          <label>Nama Lengkap</label>
+          <input type="text" id="auth-name" placeholder="Nama Anda">
+        </div>
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="auth-username" required placeholder="username">
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px" id="auth-submit">Login</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:12px;color:var(--text3)">
+        Admin? <a href="#" onclick="navigate('admin-login');return false;" style="color:var(--purple2)">Login Admin</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="page" id="page-profile">
+  <div class="container">
+    <div class="profile-header" id="profile-header"></div>
+    <div class="profile-tabs">
+      <button class="profile-tab active" data-tab="orders" onclick="setProfileTab('orders')">Pesanan</button>
+      <button class="profile-tab" data-tab="wishlist" onclick="setProfileTab('wishlist')">Favorit</button>
+      <button class="profile-tab" data-tab="settings" onclick="setProfileTab('settings')">Pengaturan</button>
+    </div>
+    <div id="profile-content"></div>
+  </div>
+</div>
+
+<!-- WISHLIST -->
+<div class="page" id="page-wishlist">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">❤️</span> Wishlist</h2>
+    </div>
+    <div class="product-grid" id="wishlist-grid"></div>
+  </div>
+</div>
+
+<!-- ORDERS -->
+<div class="page" id="page-orders">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📦</span> Riwayat Pesanan</h2>
+    </div>
+    <div id="orders-list"></div>
+  </div>
+</div>
+
+<!-- TERMS / PRIVACY / REFUND -->
+<div class="page" id="page-terms">
+  <div class="container" style="max-width:720px">
+    <h2 class="section-title" style="margin-bottom:20px">Syarat & Ketentuan</h2>
+    <div class="glass" style="padding:24px;border-radius:var(--radius);font-size:14px;line-height:1.8;color:var(--text2)">
+      <p><strong>1. Umum</strong><br>Dengan menggunakan XENON MARKET, Anda menyetujui syarat dan ketentuan ini.</p>
+      <p style="margin-top:12px"><strong>2. Jual Beli Akun</strong><br>Jual beli akun game memiliki risiko termasuk kemungkinan banned oleh publisher. Pembeli bertanggung jawab atas penggunaan akun setelah transaksi selesai.</p>
+      <p style="margin-top:12px"><strong>3. Larangan</strong><br>Dilarang mengunggah atau menjual akun hasil pencurian, hasil hack, atau akun yang diperoleh secara ilegal.</p>
+      <p style="margin-top:12px"><strong>4. Kredensial</strong><br>Kami tidak pernah meminta password email pribadi pembeli. Kredensial akun hanya diberikan setelah pembayaran dikonfirmasi admin.</p>
+      <p style="margin-top:12px"><strong>5. Moderasi</strong><br>Admin berhak menolak, menghapus, atau memoderasi produk yang melanggar ketentuan.</p>
+    </div>
+  </div>
+</div>
+<div class="page" id="page-privacy">
+  <div class="container" style="max-width:720px">
+    <h2 class="section-title" style="margin-bottom:20px">Kebijakan Privasi</h2>
+    <div class="glass" style="padding:24px;border-radius:var(--radius);font-size:14px;line-height:1.8;color:var(--text2)">
+      <p>Data yang disimpan di demo ini hanya berada di localStorage/IndexedDB browser Anda. Tidak ada data yang dikirim ke server. Untuk produksi, data akan dilindungi sesuai standar keamanan industri.</p>
+      <p style="margin-top:12px">Kami tidak menjual data pengguna kepada pihak ketiga.</p>
+    </div>
+  </div>
+</div>
+<div class="page" id="page-refund">
+  <div class="container" style="max-width:720px">
+    <h2 class="section-title" style="margin-bottom:20px">Kebijakan Refund</h2>
+    <div class="glass" style="padding:24px;border-radius:var(--radius);font-size:14px;line-height:1.8;color:var(--text2)">
+      <p>Refund dapat diajukan jika: akun tidak sesuai deskripsi, akun sudah berubah kepemilikan sebelum serah terima, atau gagal login karena kesalahan penjual.</p>
+      <p style="margin-top:12px">Refund tidak berlaku jika pembeli sudah mengubah data akun atau melanggar ToS publisher.</p>
+      <p style="margin-top:12px">Pengajuan refund maksimal 24 jam setelah status pesanan "Selesai".</p>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="page" id="page-admin-login">
+  <div class="auth-page">
+    <div class="auth-card" style="border-color:rgba(139,92,246,0.4)">
+      <div class="logo">⚡ ADMIN PANEL</div>
+      <div class="subtitle">XENON MARKET — Akses Terbatas</div>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="input-group">
+          <label>Username Admin</label>
+          <input type="text" id="admin-user" required placeholder="admin">
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="admin-pass" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Masuk Dashboard</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:12px;color:var(--text3)">
+        <a href="#" onclick="navigate('home');return false;" style="color:var(--purple2)">← Kembali ke Beranda</a>
+      </p>
+      <div class="warning-box" style="margin-top:16px;font-size:11px">
+        ⚠️ Demo: username <b>admin</b> / password <b>admin123</b><br>
+        Produksi: gunakan autentikasi server + RBAC. Jangan simpan rahasia di frontend.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <div class="admin-overlay hidden" id="admin-overlay" onclick="toggleAdminSidebar()"></div>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-logo">⚡ XENON ADMIN</div>
+      <nav class="admin-nav">
+        <button class="admin-nav-item active" data-section="overview" onclick="adminSection('overview')"><span class="icon">📊</span> Overview</button>
+        <button class="admin-nav-item" data-section="products" onclick="adminSection('products')"><span class="icon">🎮</span> Kelola Produk</button>
+        <button class="admin-nav-item" data-section="add-product" onclick="adminSection('add-product')"><span class="icon">➕</span> Tambah Produk</button>
+        <button class="admin-nav-item" data-section="orders" onclick="adminSection('orders')"><span class="icon">📦</span> Pesanan</button>
+        <button class="admin-nav-item" data-section="users" onclick="adminSection('users')"><span class="icon">👥</span> Pengguna</span></button>
+        <button class="admin-nav-item" data-section="banners" onclick="adminSection('banners')"><span class="icon">🖼️</span> Banner</button>
+        <button class="admin-nav-item" data-section="vouchers" onclick="adminSection('vouchers')"><span class="icon">🎟️</span> Voucher</button>
+        <button class="admin-nav-item" data-section="reviews" onclick="adminSection('reviews')"><span class="icon">⭐</span> Ulasan</button>
+        <button class="admin-nav-item" data-section="reports" onclick="adminSection('reports')"><span class="icon">📈</span> Laporan</button>
+        <button class="admin-nav-item" data-section="settings" onclick="adminSection('settings')"><span class="icon">⚙️</span> Pengaturan</button>
+        <button class="admin-nav-item" data-section="logs" onclick="adminSection('logs')"><span class="icon">📋</span> Log Aktivitas</button>
+        <button class="admin-nav-item" onclick="adminLogout()" style="color:var(--red);margin-top:12px"><span class="icon">🚪</span> Logout</button>
+      </nav>
+    </aside>
+    <div class="admin-main" id="admin-main">
+      <div class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="admin-menu-btn" onclick="toggleAdminSidebar()">☰</button>
+          <h1 id="admin-title">Overview</h1>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm" onclick="exportCSV()">Export CSV</button>
+          <button class="btn btn-secondary btn-sm" onclick="backupData()">Backup</button>
+        </div>
+      </div>
+      <div id="admin-content"></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- MODAL CONTAINER -->
+<div id="modal-root"></div>
+
+<script>
+/* ============================================================
+   XENON MARKET — Frontend Demo
+   Single-file HTML/CSS/JS. Data: localStorage + IndexedDB
+   ============================================================ */
+
+// ---------- CONSTANTS & STATE ----------
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'admin123'; // Demo only — NEVER hardcode in production
+const DB_NAME = 'XenonMarketDB';
+const DB_VERSION = 1;
+const STORE_IMAGES = 'images';
+const LS_PRODUCTS = 'xenon_products';
+const LS_USERS = 'xenon_users';
+const LS_ORDERS = 'xenon_orders';
+const LS_WISHLIST = 'xenon_wishlist';
+const LS_REVIEWS = 'xenon_reviews';
+const LS_SETTINGS = 'xenon_settings';
+const LS_LOGS = 'xenon_logs';
+const LS_SESSION = 'xenon_session';
+const LS_ADMIN = 'xenon_admin_session';
+const LS_VOUCHERS = 'xenon_vouchers';
+const LS_BANNERS = 'xenon_banners';
+
+const CATEGORIES = {
+  ff: { name: 'Free Fire', icon: '🔥', color: '#f59e0b' },
+  mlbb: { name: 'Mobile Legends', icon: '⚔️', color: '#3b82f6' },
+  pubg: { name: 'PUBG Mobile', icon: '🎯', color: '#10b981' },
+  genshin: { name: 'Genshin Impact', icon: '✨', color: '#8b5cf6' }
+};
+
+let state = {
+  products: [],
+  users: [],
+  orders: [],
+  wishlist: [],
+  reviews: [],
+  vouchers: [],
+  banners: [],
+  logs: [],
+  settings: {
+    storeName: 'XENON MARKET',
+    whatsapp: '+6281200000000',
+    description: 'Marketplace akun game premium terpercaya.'
+  },
+  session: null,
+  adminSession: false,
+  currentPage: 'home',
+  currentCat: 'all',
+  catalogPage: 1,
+  perPage: 12,
+  searchQuery: '',
+  editingProductId: null,
+  pendingImages: []
+};
+
+let db = null;
+
+// ---------- INDEXEDDB ----------
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const database = e.target.result;
+      if (!database.objectStoreNames.contains(STORE_IMAGES)) {
+        database.createObjectStore(STORE_IMAGES, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function saveImage(id, blob) {
+  return new Promise((resolve, reject) => {
+    if (!db) return reject('DB not ready');
+    const tx = db.transaction(STORE_IMAGES, 'readwrite');
+    tx.objectStore(STORE_IMAGES).put({ id, blob, created: Date.now() });
+    tx.oncomplete = () => resolve(id);
+    tx.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function getImage(id) {
+  return new Promise((resolve) => {
+    if (!db || !id) return resolve(null);
+    const tx = db.transaction(STORE_IMAGES, 'readonly');
+    const req = tx.objectStore(STORE_IMAGES).get(id);
+    req.onsuccess = () => {
+      if (req.result && req.result.blob) {
+        resolve(URL.createObjectURL(req.result.blob));
+      } else resolve(null);
+    };
+    req.onerror = () => resolve(null);
+  });
+}
+
+function deleteImage(id) {
+  return new Promise((resolve) => {
+    if (!db || !id) return resolve();
+    const tx = db.transaction(STORE_IMAGES, 'readwrite');
+    tx.objectStore(STORE_IMAGES).delete(id);
+    tx.oncomplete = () => resolve();
+  });
+}
+
+// ---------- STORAGE HELPERS ----------
+function saveLS(key, data) {
+  try { localStorage.setItem(key, JSON.stringify(data)); } catch(e) { console.warn(e); }
+}
+function loadLS(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? JSON.parse(v) : fallback;
+  } catch(e) { return fallback; }
+}
+
+function persistAll() {
+  saveLS(LS_PRODUCTS, state.products);
+  saveLS(LS_USERS, state.users);
+  saveLS(LS_ORDERS, state.orders);
+  saveLS(LS_WISHLIST, state.wishlist);
+  saveLS(LS_REVIEWS, state.reviews);
+  saveLS(LS_SETTINGS, state.settings);
+  saveLS(LS_LOGS, state.logs);
+  saveLS(LS_VOUCHERS, state.vouchers);
+  saveLS(LS_BANNERS, state.banners);
+}
+
+function addLog(action, detail) {
+  state.logs.unshift({
+    id: 'LOG' + Date.now(),
+    action, detail,
+    time: new Date().toISOString(),
+    user: state.adminSession ? 'admin' : (state.session?.username || 'guest')
+  });
+  if (state.logs.length > 200) state.logs = state.logs.slice(0, 200);
+  saveLS(LS_LOGS, state.logs);
+}
+
+// ---------- SAMPLE DATA ----------
+function generateSampleProducts() {
+  const samples = [
+    { name: 'Akun FF Sultan Skin Langka', cat: 'ff', price: 850000, discount: 15, level: 72, rank: 'Heroic', specs: { skins: 120, bundles: 15, emotes: 40, characters: 28, diamonds: 0 }, label: 'hot', views: 320 },
+    { name: 'FF Rank Grandmaster Full Skin', cat: 'ff', price: 450000, discount: 0, level: 58, rank: 'Grandmaster', specs: { skins: 80, bundles: 8, emotes: 25, characters: 20 }, label: 'new', views: 150 },
+    { name: 'FF Bundle Limited Edition', cat: 'ff', price: 1200000, discount: 20, level: 80, rank: 'Heroic', specs: { skins: 200, bundles: 30, emotes: 60, characters: 35 }, label: '', views: 410 },
+    { name: 'MLBB Mythic Immortal Full Hero', cat: 'mlbb', price: 1500000, discount: 10, level: 0, rank: 'Mythic Immortal', specs: { heroes: 120, skins: 85, collector: 5, legend: 2, bp: 50000 }, label: 'hot', views: 520 },
+    { name: 'MLBB Legend Rank Skin Collector', cat: 'mlbb', price: 750000, discount: 0, level: 0, rank: 'Legend', specs: { heroes: 90, skins: 45, collector: 2, legend: 0, bp: 20000 }, label: 'new', views: 280 },
+    { name: 'MLBB Epic Full Skin Murah', cat: 'mlbb', price: 350000, discount: 5, level: 0, rank: 'Epic', specs: { heroes: 70, skins: 30, collector: 0, legend: 0, bp: 10000 }, label: '', views: 190 },
+    { name: 'PUBG Conqueror Full Outfit', cat: 'pubg', price: 980000, discount: 12, level: 65, rank: 'Conqueror', specs: { weaponSkins: 40, outfits: 25, vehicles: 8, rareItems: 15 }, label: 'hot', views: 360 },
+    { name: 'PUBG Ace Rank Skin Senjata', cat: 'pubg', price: 520000, discount: 0, level: 48, rank: 'Ace', specs: { weaponSkins: 20, outfits: 12, vehicles: 4, rareItems: 6 }, label: '', views: 210 },
+    { name: 'PUBG Crown Level Tinggi', cat: 'pubg', price: 280000, discount: 8, level: 40, rank: 'Crown', specs: { weaponSkins: 10, outfits: 8, vehicles: 2, rareItems: 3 }, label: 'new', views: 140 },
+    { name: 'Genshin AR60 15x 5★ Character', cat: 'genshin', price: 2500000, discount: 15, level: 60, rank: 'AR60', specs: { chars5: 15, weapons5: 8, constellation: 'C2 Raiden', signature: 'Engulfing Lightning', region: 'Asia', exploration: '95%' }, label: 'hot', views: 680 },
+    { name: 'Genshin AR55 C6 Character', cat: 'genshin', price: 1800000, discount: 0, level: 55, rank: 'AR55', specs: { chars5: 10, weapons5: 5, constellation: 'C6 Hutao', signature: 'Staff of Homa', region: 'Asia', exploration: '80%' }, label: '', views: 450 },
+    { name: 'Genshin AR45 Starter Account', cat: 'genshin', price: 450000, discount: 10, level: 45, rank: 'AR45', specs: { chars5: 4, weapons5: 1, constellation: 'C0', signature: '-', region: 'America', exploration: '50%' }, label: 'new', views: 220 }
+  ];
+  return samples.map((s, i) => ({
+    id: 'XEN' + String(1000 + i),
+    name: s.name,
+    category: s.cat,
+    price: s.price,
+    discountPrice: s.discount ? Math.round(s.price * (1 - s.discount / 100)) : null,
+    discount: s.discount || 0,
+    description: `Akun ${CATEGORIES[s.cat].name} berkualitas premium. ${s.name}. Siap transfer, data aman, garansi login 24 jam.`,
+    level: s.level,
+    rank: s.rank,
+    specs: s.specs,
+    status: 'available',
+    label: s.label,
+    images: [], // will use gradient placeholders
+    mainImage: null,
+    seller: 'XenonOfficial',
+    sellerVerified: true,
+    createdAt: new Date(Date.now() - i * 86400000 * 2).toISOString(),
+    views: s.views,
+    favorites: Math.floor(s.views / 10)
+  }));
+}
+
+function initSampleData() {
+  if (loadLS(LS_PRODUCTS, null) === null) {
+    state.products = generateSampleProducts();
+    saveLS(LS_PRODUCTS, state.products);
+  } else {
+    state.products = loadLS(LS_PRODUCTS, []);
+  }
+  state.users = loadLS(LS_USERS, []);
+  state.orders = loadLS(LS_ORDERS, []);
+  state.wishlist = loadLS(LS_WISHLIST, []);
+  state.reviews = loadLS(LS_REVIEWS, []);
+  state.settings = loadLS(LS_SETTINGS, state.settings);
+  state.logs = loadLS(LS_LOGS, []);
+  state.vouchers = loadLS(LS_VOUCHERS, [
+    { id: 'V001', code: 'XENON10', discount: 10, type: 'percent', active: true, minPurchase: 100000 }
+  ]);
+  state.banners = loadLS(LS_BANNERS, []);
+  state.session = loadLS(LS_SESSION, null);
+  state.adminSession = !!loadLS(LS_ADMIN, false);
+}
+
+// ---------- TOAST ----------
+function toast(msg, type = 'info') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  t.innerHTML = `<span>${icons[type] || 'ℹ️'}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = '0.3s'; setTimeout(() => t.remove(), 300); }, 3000);
+}
+
+// ---------- THEME ----------
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('xenon_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+function initTheme() {
+  if (localStorage.getItem('xenon_theme') === 'light') document.body.classList.add('light');
+}
+
+// ---------- NAVIGATION ----------
+function navigate(page, params = {}) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show navbar/bottom for non-admin
+  const isAdmin = page === 'admin' || page === 'admin-login';
+  document.getElementById('navbar').style.display = isAdmin && page === 'admin' ? 'none' : 'flex';
+  document.getElementById('bottom-nav').style.display = isAdmin ? 'none' : '';
+  document.getElementById('main-content').style.paddingTop = (isAdmin && page === 'admin') ? '0' : '';
+
+  if (page === 'profile' || page === 'orders' || page === 'wishlist') {
+    if (!state.session && page !== 'wishlist') {
+      toast('Silakan login terlebih dahulu', 'info');
+      page = 'login';
+    }
+  }
+  if (page === 'admin') {
+    if (!state.adminSession) {
+      page = 'admin-login';
+    }
+  }
+
+  const el = document.getElementById('page-' + page);
+  if (el) {
+    el.classList.add('active');
+    state.currentPage = page;
+  }
+
+  // Update bottom nav
+  document.querySelectorAll('.bottom-nav-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === page || (page === 'catalog' && b.dataset.page === 'catalog'));
+  });
+
+  // Render page content
+  window.scrollTo(0, 0);
+  renderPage(page, params);
+  updateNavUser();
+}
+
+function renderPage(page, params = {}) {
+  switch (page) {
+    case 'home': renderHome(); break;
+    case 'catalog': renderCatalog(); break;
+    case 'detail': renderDetail(params.id); break;
+    case 'login': break;
+    case 'profile': renderProfile(); break;
+    case 'wishlist': renderWishlist(); break;
+    case 'orders': renderOrders(); break;
+    case 'admin': adminSection('overview'); break;
+    case 'admin-login': break;
+  }
+}
+
+// ---------- RENDER HELPERS ----------
+function formatPrice(n) {
+  return 'Rp ' + Number(n).toLocaleString('id-ID');
+}
+
+function productCardHTML(p) {
+  const isFav = state.wishlist.includes(p.id);
+  const price = p.discountPrice || p.price;
+  const hasDiscount = p.discount > 0;
+  const sold = p.status === 'sold';
+  const imgSrc = p.mainImageUrl || getPlaceholder(p.category);
+  return `
+  <div class="product-card ${sold ? 'sold' : ''}" onclick="navigate('detail',{id:'${p.id}'})">
+    <div class="img-wrap">
+      <img src="${imgSrc}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='${getPlaceholder(p.category)}'">
+      <div class="badges">
+        ${hasDiscount ? `<span class="badge badge-discount">-${p.discount}%</span>` : ''}
+        ${p.label === 'new' ? `<span class="badge badge-new">NEW</span>` : ''}
+        ${p.label === 'hot' ? `<span class="badge badge-hot">HOT</span>` : ''}
+        ${!sold ? `<span class="badge badge-available">Tersedia</span>` : ''}
+      </div>
+      <button class="fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation();toggleWishlist('${p.id}')">${isFav ? '❤️' : '🤍'}</button>
+    </div>
+    <div class="body">
+      <div class="game-tag">${CATEGORIES[p.category]?.icon || ''} ${CATEGORIES[p.category]?.name || p.category}</div>
+      <div class="name">${esc(p.name)}</div>
+      <div class="price-row">
+        <span class="price">${formatPrice(price)}</span>
+        ${hasDiscount ? `<span class="old-price">${formatPrice(p.price)}</span>` : ''}
+      </div>
+      <div class="meta">
+        <span>${p.rank || '-'}</span>
+        <span>${formatDate(p.createdAt)}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function getPlaceholder(cat) {
+  const colors = { ff: 'f59e0b', mlbb: '3b82f6', pubg: '10b981', genshin: '8b5cf6' };
+  const c = colors[cat] || '8b5cf6';
+  const name = (CATEGORIES[cat]?.name || 'Game').substring(0, 12);
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#${c};stop-opacity:0.4"/><stop offset="100%" style="stop-color:#1a1a25"/></linearGradient></defs><rect fill="url(#g)" width="400" height="250"/><text x="200" y="125" text-anchor="middle" fill="#fff" font-size="20" font-family="sans-serif" opacity="0.7">${name}</text></svg>`)}`;
+}
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function formatDate(iso) {
+  if (!iso) return '-';
+  const d = new Date(iso);
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+async function resolveProductImages(products) {
+  for (const p of products) {
+    if (p.mainImage && !p.mainImageUrl) {
+      p.mainImageUrl = await getImage(p.mainImage);
+    }
+    if (p.images && p.images.length) {
+      p.imageUrls = [];
+      for (const imgId of p.images) {
+        p.imageUrls.push(await getImage(imgId));
+      }
+    }
+  }
+  return products;
+}
+
+// ---------- HOME ----------
+async function renderHome() {
+  await resolveProductImages(state.products);
+  // Stats
+  const available = state.products.filter(p => p.status === 'available').length;
+  document.getElementById('stat-products').textContent = available;
+  document.getElementById('stat-orders').textContent = state.orders.length;
+  document.getElementById('stat-users').textContent = state.users.length || 12;
+
+  // Categories
+  document.getElementById('cat-grid').innerHTML = Object.entries(CATEGORIES).map(([k, v]) => {
+    const count = state.products.filter(p => p.category === k && p.status === 'available').length;
+    return `<div class="cat-card" onclick="filterByCategory('${k}')">
+      <div class="cat-icon">${v.icon}</div>
+      <div class="cat-name">${v.name}</div>
+      <div class="cat-count">${count} akun tersedia</div>
+    </div>`;
+  }).join('');
+
+  // Products
+  const available_p = state.products.filter(p => p.status === 'available');
+  const newest = [...available_p].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 4);
+  const popular = [...available_p].sort((a,b) => (b.views||0) - (a.views||0)).slice(0, 4);
+  const discount = available_p.filter(p => p.discount > 0).slice(0, 4);
+
+  document.getElementById('home-newest').innerHTML = newest.map(productCardHTML).join('') || emptyHTML('Belum ada produk');
+  document.getElementById('home-popular').innerHTML = popular.map(productCardHTML).join('') || emptyHTML('Belum ada produk');
+  document.getElementById('home-discount').innerHTML = discount.map(productCardHTML).join('') || emptyHTML('Tidak ada diskon saat ini');
+
+  // FAQ
+  const faqs = [
+    { q: 'Apakah akun dijamin aman?', a: 'Semua akun diverifikasi admin. Kredensial hanya diberikan setelah pembayaran dikonfirmasi. Kami menggunakan sistem escrow.' },
+    { q: 'Bagaimana cara membeli?', a: 'Pilih akun → Klik Beli → Pilih metode pembayaran → Upload bukti → Tunggu konfirmasi admin → Terima kredensial.' },
+    { q: 'Apakah bisa refund?', a: 'Ya, dalam kondisi tertentu (akun tidak sesuai deskripsi). Lihat Kebijakan Refund untuk detail.' },
+    { q: 'Berapa lama proses?', a: 'Setelah pembayaran dikonfirmasi, kredensial biasanya dikirim dalam 5–30 menit (jam kerja).' }
+  ];
+  document.getElementById('faq-list').innerHTML = faqs.map((f,i) => `
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">${f.q} <span>▾</span></div>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join('');
+
+  document.getElementById('footer-wa').textContent = state.settings.whatsapp;
+}
+
+function emptyHTML(msg) {
+  return `<div class="empty-state" style="grid-column:1/-1"><div class="icon">📭</div><h3>${msg}</h3></div>`;
+}
+
+// ---------- CATALOG ----------
+function filterByCategory(cat) {
+  state.currentCat = cat;
+  state.catalogPage = 1;
+  navigate('catalog');
+}
+
+function applyFilters() {
+  state.catalogPage = 1;
+  renderCatalog();
+}
+
+function handleSearch(q) {
+  state.searchQuery = q.trim().toLowerCase();
+  if (state.currentPage !== 'catalog') navigate('catalog');
+  else { state.catalogPage = 1; renderCatalog(); }
+}
+
+async function renderCatalog() {
+  await resolveProductImages(state.products);
+  let list = [...state.products];
+
+  // Category
+  if (state.currentCat !== 'all') list = list.filter(p => p.category === state.currentCat);
+
+  // Search
+  if (state.searchQuery) {
+    const q = state.searchQuery;
+    list = list.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.id.toLowerCase().includes(q) ||
+      (CATEGORIES[p.category]?.name || '').toLowerCase().includes(q) ||
+      (p.description || '').toLowerCase().includes(q) ||
+      (p.rank || '').toLowerCase().includes(q)
+    );
+  }
+
+  // Status
+  const status = document.getElementById('filter-status')?.value || 'all';
+  if (status !== 'all') list = list.filter(p => p.status === status);
+
+  // Price
+  const minP = parseInt(document.getElementById('filter-price-min')?.value) || 0;
+  const maxP = parseInt(document.getElementById('filter-price-max')?.value) || Infinity;
+  list = list.filter(p => {
+    const pr = p.discountPrice || p.price;
+    return pr >= minP && pr <= maxP;
+  });
+
+  // Rank
+  const rankQ = (document.getElementById('filter-rank')?.value || '').toLowerCase();
+  if (rankQ) list = list.filter(p => (p.rank || '').toLowerCase().includes(rankQ));
+
+  // Sort
+  const sort = document.getElementById('filter-sort')?.value || 'newest';
+  if (sort === 'price-asc') list.sort((a,b) => (a.discountPrice||a.price) - (b.discountPrice||b.price));
+  else if (sort === 'price-desc') list.sort((a,b) => (b.discountPrice||b.price) - (a.discountPrice||a.price));
+  else if (sort === 'popular') list.sort((a,b) => (b.views||0) - (a.views||0));
+  else list.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  // Update tabs
+  document.querySelectorAll('#cat-tabs .tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === state.currentCat);
+  });
+
+  // Pagination
+  const total = list.length;
+  const pages = Math.ceil(total / state.perPage) || 1;
+  if (state.catalogPage > pages) state.catalogPage = pages;
+  const start = (state.catalogPage - 1) * state.perPage;
+  const pageItems = list.slice(start, start + state.perPage);
+
+  document.getElementById('catalog-grid').innerHTML = pageItems.length
+    ? pageItems.map(productCardHTML).join('')
+    : emptyHTML('Tidak ada akun ditemukan');
+
+  // Pagination UI
+  let pagHTML = '';
+  for (let i = 1; i <= pages; i++) {
+    pagHTML += `<button class="${i === state.catalogPage ? 'active' : ''}" onclick="goCatalogPage(${i})">${i}</button>`;
+  }
+  document.getElementById('catalog-pagination').innerHTML = pages > 1 ? pagHTML : '';
+}
+
+function goCatalogPage(n) {
+  state.catalogPage = n;
+  renderCatalog();
+  window.scrollTo(0, 0);
+}
+
+// ---------- DETAIL ----------
+async function renderDetail(id) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) {
+    document.getElementById('detail-content').innerHTML = emptyHTML('Produk tidak ditemukan');
+    return;
+  }
+  p.views = (p.views || 0) + 1;
+  persistAll();
+  await resolveProductImages([p]);
+
+  const price = p.discountPrice || p.price;
+  const specsHTML = Object.entries(p.specs || {}).map(([k, v]) =>
+    `<div class="spec-item"><span class="label">${formatSpecKey(k)}</span><br><span class="value">${esc(String(v))}</span></div>`
+  ).join('');
+
+  const imgs = p.imageUrls?.filter(Boolean) || [];
+  if (p.mainImageUrl) imgs.unshift(p.mainImageUrl);
+  if (!imgs.length) imgs.push(getPlaceholder(p.category));
+
+  const isFav = state.wishlist.includes(p.id);
+
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-gallery">
+      <img class="detail-main-img" id="detail-main-img" src="${imgs[0]}" alt="${esc(p.name)}" onclick="zoomImage(this.src)">
+      <div class="detail-thumbs">
+        ${imgs.map((src,i) => `<img src="${src}" class="${i===0?'active':''}" onclick="setDetailImg(this)" onerror="this.style.display='none'">`).join('')}
+      </div>
+    </div>
+    <div class="detail-info">
+      <div class="game-tag" style="color:var(--purple2);font-size:13px;font-weight:600;margin-bottom:4px">${CATEGORIES[p.category]?.icon} ${CATEGORIES[p.category]?.name}</div>
+      <h1>${esc(p.name)}</h1>
+      <div style="font-size:12px;color:var(--text3)">ID: ${p.id} · Diunggah ${formatDate(p.createdAt)} · ${p.views} views</div>
+      <div class="detail-price">
+        ${formatPrice(price)}
+        ${p.discount > 0 ? `<span class="detail-old-price">${formatPrice(p.price)}</span> <span class="badge badge-discount">-${p.discount}%</span>` : ''}
+      </div>
+      <div style="margin:8px 0">
+        <span class="badge ${p.status==='available'?'badge-available':'badge-sold'}">${p.status==='available'?'Tersedia':'Terjual'}</span>
+        ${p.sellerVerified ? '<span class="badge" style="background:rgba(16,185,129,0.2);color:var(--green);margin-left:6px">✓ Verified Seller</span>' : ''}
+      </div>
+      <p style="font-size:14px;color:var(--text2);margin:16px 0;line-height:1.7">${esc(p.description)}</p>
+      <div class="detail-specs">
+        <h3>Spesifikasi Akun</h3>
+        <div class="spec-grid">
+          <div class="spec-item"><span class="label">Level / AR</span><br><span class="value">${p.level || '-'}</span></div>
+          <div class="spec-item"><span class="label">Rank</span><br><span class="value">${esc(p.rank)||'-'}</span></div>
+          ${specsHTML}
+        </div>
+      </div>
+      <div class="warning-box">
+        ⚠️ Risiko jual beli akun: akun dapat di-banned oleh publisher. Kredensial hanya diberikan setelah pembayaran dikonfirmasi. Jangan bagikan password email pribadi.
+      </div>
+      <div class="detail-actions">
+        ${p.status === 'available' ? `<button class="btn btn-primary" onclick="buyProduct('${p.id}')">🛒 Beli Sekarang</button>` : ''}
+        <button class="btn btn-secondary" onclick="toggleWishlist('${p.id}');renderDetail('${p.id}')">${isFav ? '❤️ Favorit' : '🤍 Favorit'}</button>
+        <button class="btn btn-secondary" onclick="openWhatsApp('Halo, saya tertarik dengan akun ${p.id} - ${esc(p.name)}')">💬 Chat Admin</button>
+        <button class="btn btn-secondary" onclick="shareProduct('${p.id}')">🔗 Bagikan</button>
+      </div>
+      <div class="seller-info">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:20px">🏪</div>
+        <div>
+          <div style="font-weight:700">${esc(p.seller || 'XenonOfficial')}</div>
+          <div style="font-size:12px;color:var(--text3)">${p.sellerVerified ? '✓ Penjual Terverifikasi' : 'Penjual'}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function formatSpecKey(k) {
+  const map = {
+    skins: 'Jumlah Skin', bundles: 'Bundle', emotes: 'Emote', characters: 'Karakter',
+    diamonds: 'Diamond', heroes: 'Hero', collector: 'Skin Collector', legend: 'Skin Legend',
+    bp: 'Battle Point', weaponSkins: 'Skin Senjata', outfits: 'Outfit', vehicles: 'Kendaraan',
+    rareItems: 'Item Langka', chars5: 'Karakter 5★', weapons5: 'Senjata 5★',
+    constellation: 'Constellation', signature: 'Signature Weapon', region: 'Region', exploration: 'Eksplorasi'
+  };
+  return map[k] || k;
+}
+
+function setDetailImg(el) {
+  document.getElementById('detail-main-img').src = el.src;
+  el.parentElement.querySelectorAll('img').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function zoomImage(src) {
+  showModal('Zoom', `<img src="${src}" style="width:100%;border-radius:12px;cursor:zoom-out" onclick="closeModal()">`, null, true);
+}
+
+function shareProduct(id) {
+  const url = location.href.split('#')[0] + '#detail/' + id;
+  if (navigator.share) {
+    navigator.share({ title: 'XENON MARKET', url }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(url);
+    toast('Link disalin!', 'success');
+  }
+}
+
+// ---------- WISHLIST ----------
+function toggleWishlist(id) {
+  if (!state.session) {
+    toast('Login untuk menyimpan favorit', 'info');
+    navigate('login');
+    return;
+  }
+  const idx = state.wishlist.indexOf(id);
+  if (idx >= 0) {
+    state.wishlist.splice(idx, 1);
+    toast('Dihapus dari favorit', 'info');
+  } else {
+    state.wishlist.push(id);
+    toast('Ditambahkan ke favorit', 'success');
+  }
+  persistAll();
+  if (state.currentPage === 'wishlist') renderWishlist();
+  if (state.currentPage === 'home') renderHome();
+  if (state.currentPage === 'catalog') renderCatalog();
+}
+
+async function renderWishlist() {
+  await resolveProductImages(state.products);
+  const items = state.products.filter(p => state.wishlist.includes(p.id));
+  document.getElementById('wishlist-grid').innerHTML = items.length
+    ? items.map(productCardHTML).join('')
+    : emptyHTML('Wishlist kosong');
+}
+
+// ---------- AUTH ----------
+function setAuthTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  document.getElementById('reg-name-group').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('auth-submit').textContent = tab === 'login' ? 'Login' : 'Daftar';
+  document.getElementById('auth-form').dataset.mode = tab;
+}
+
+function handleAuth(e) {
+  e.preventDefault();
+  const mode = document.getElementById('auth-form').dataset.mode || 'login';
+  const username = document.getElementById('auth-username').value.trim().toLowerCase();
+  const password = document.getElementById('auth-password').value;
+  const name = document.getElementById('auth-name')?.value.trim() || username;
+
+  if (mode === 'register') {
+    if (state.users.find(u => u.username === username)) {
+      toast('Username sudah digunakan', 'error');
+      return;
+    }
+    if (password.length < 6) {
+      toast('Password minimal 6 karakter', 'error');
+      return;
+    }
+    const user = {
+      id: 'U' + Date.now(),
+      username, password, // Demo only — hash in production!
+      name,
+      avatar: null,
+      createdAt: new Date().toISOString()
+    };
+    state.users.push(user);
+    state.session = { id: user.id, username: user.username, name: user.name };
+    saveLS(LS_SESSION, state.session);
+    persistAll();
+    addLog('register', `User ${username} registered`);
+    toast('Registrasi berhasil!', 'success');
+    navigate('home');
+  } else {
+    const user = state.users.find(u => u.username === username && u.password === password);
+    if (!user) {
+      toast('Username atau password salah', 'error');
+      return;
+    }
+    state.session = { id: user.id, username: user.username, name: user.name };
+    saveLS(LS_SESSION, state.session);
+    addLog('login', `User ${username} logged in`);
+    toast('Login berhasil!', 'success');
+    navigate('home');
+  }
+  updateNavUser();
+}
+
+function logout() {
+  state.session = null;
+  localStorage.removeItem(LS_SESSION);
+  toast('Logout berhasil', 'info');
+  navigate('home');
+  updateNavUser();
+}
+
+function updateNavUser() {
+  const btnLogin = document.getElementById('btn-login');
+  const btnReg = document.getElementById('btn-register');
+  const navUser = document.getElementById('nav-user');
+  if (state.session) {
+    btnLogin?.classList.add('hidden');
+    btnReg?.classList.add('hidden');
+    navUser?.classList.remove('hidden');
+    document.getElementById('nav-username').textContent = state.session.name || state.session.username;
+    document.getElementById('nav-avatar').src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle fill="#8b5cf6" cx="20" cy="20" r="20"/><text x="20" y="26" text-anchor="middle" fill="#fff" font-size="16">${(state.session.name||'U')[0].toUpperCase()}</text></svg>`)}`;
+  } else {
+    btnLogin?.classList.remove('hidden');
+    btnReg?.classList.remove('hidden');
+    navUser?.classList.add('hidden');
+  }
+}
+
+// ---------- PROFILE ----------
+function setProfileTab(tab) {
+  document.querySelectorAll('.profile-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  const content = document.getElementById('profile-content');
+  if (tab === 'orders') {
+    const orders = state.orders.filter(o => o.userId === state.session?.id);
+    content.innerHTML = orders.length ? orders.map(orderCardHTML).join('') : emptyHTML('Belum ada pesanan');
+  } else if (tab === 'wishlist') {
+    renderWishlist();
+    content.innerHTML = '<div class="product-grid" id="profile-wishlist"></div>';
+    setTimeout(async () => {
+      await resolveProductImages(state.products);
+      const items = state.products.filter(p => state.wishlist.includes(p.id));
+      document.getElementById('profile-wishlist').innerHTML = items.length ? items.map(productCardHTML).join('') : emptyHTML('Wishlist kosong');
+    }, 50);
+  } else if (tab === 'settings') {
+    content.innerHTML = `
+      <div class="glass" style="padding:24px;border-radius:var(--radius);max-width:400px">
+        <div class="input-group"><label>Nama</label><input type="text" id="set-name" value="${esc(state.session?.name||'')}"></div>
+        <div class="input-group"><label>Username</label><input type="text" value="${esc(state.session?.username||'')}" disabled></div>
+        <button class="btn btn-primary" onclick="saveProfile()">Simpan</button>
+        <button class="btn btn-danger" style="margin-left:8px" onclick="logout()">Logout</button>
+      </div>`;
+  }
+}
+
+function saveProfile() {
+  const name = document.getElementById('set-name').value.trim();
+  if (!name) return;
+  const user = state.users.find(u => u.id === state.session.id);
+  if (user) { user.name = name; state.session.name = name; }
+  saveLS(LS_SESSION, state.session);
+  persistAll();
+  toast('Profil disimpan', 'success');
+  updateNavUser();
+  renderProfile();
+}
+
+function renderProfile() {
+  if (!state.session) return;
+  document.getElementById('profile-header').innerHTML = `
+    <img class="profile-avatar" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><circle fill="#8b5cf6" cx="40" cy="40" r="40"/><text x="40" y="52" text-anchor="middle" fill="#fff" font-size="32">${(state.session.name||'U')[0].toUpperCase()}</text></svg>`)}" alt="">
+    <div>
+      <h2 style="font-size:22px;font-weight:700">${esc(state.session.name)}</h2>
+      <p style="color:var(--text3);font-size:13px">@${esc(state.session.username)}</p>
+    </div>`;
+  setProfileTab('orders');
+}
+
+// ---------- ORDERS & BUY ----------
+function buyProduct(id) {
+  if (!state.session) {
+    toast('Login untuk membeli', 'info');
+    navigate('login');
+    return;
+  }
+  const p = state.products.find(x => x.id === id);
+  if (!p || p.status !== 'available') {
+    toast('Produk tidak tersedia', 'error');
+    return;
+  }
+  showModal('Konfirmasi Pembelian', `
+    <p style="margin-bottom:12px">Anda akan memesan:</p>
+    <p style="font-weight:700;font-size:16px">${esc(p.name)}</p>
+    <p style="color:var(--purple2);font-size:20px;font-weight:800;margin:8px 0">${formatPrice(p.discountPrice||p.price)}</p>
+    <p style="font-size:12px;color:var(--text3)">ID: ${p.id}</p>
+    <div class="warning-box">Setelah konfirmasi, Anda akan diarahkan ke halaman pembayaran simulasi.</div>
+  `, () => createOrder(p));
+}
+
+function createOrder(product) {
+  const order = {
+    id: 'ORD' + Date.now(),
+    productId: product.id,
+    productName: product.name,
+    productCategory: product.category,
+    price: product.discountPrice || product.price,
+    userId: state.session.id,
+    username: state.session.username,
+    status: 'pending_payment',
+    paymentMethod: null,
+    paymentProof: null,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  state.orders.unshift(order);
+  persistAll();
+  addLog('order_created', `Order ${order.id} for ${product.id}`);
+  closeModal();
+  showPaymentModal(order);
+}
+
+function showPaymentModal(order) {
+  showModal('Pembayaran', `
+    <p style="font-size:13px;color:var(--text3)">Nomor Pesanan</p>
+    <p style="font-weight:700;margin-bottom:12px">${order.id}</p>
+    <p style="font-size:13px;color:var(--text3)">Total Pembayaran</p>
+    <p style="font-size:24px;font-weight:800;color:var(--purple2);margin-bottom:16px">${formatPrice(order.price)}</p>
+    <p style="font-weight:600;margin-bottom:8px">Pilih Metode Pembayaran</p>
+    <div class="payment-methods" id="pay-methods">
+      <div class="pay-method active" data-method="qris" onclick="selectPayMethod(this)"><div class="icon">📱</div><div class="name">QRIS</div></div>
+      <div class="pay-method" data-method="bank" onclick="selectPayMethod(this)"><div class="icon">🏦</div><div class="name">Transfer Bank</div></div>
+      <div class="pay-method" data-method="ewallet" onclick="selectPayMethod(this)"><div class="icon">💳</div><div class="name">E-Wallet</div></div>
+      <div class="pay-method" data-method="dana" onclick="selectPayMethod(this)"><div class="icon">💙</div><div class="name">DANA</div></div>
+    </div>
+    <div id="pay-detail" style="margin:16px 0;padding:16px;background:var(--bg3);border-radius:12px;font-size:13px">
+      <p><strong>QRIS (Simulasi)</strong></p>
+      <p style="margin-top:8px;color:var(--text3)">Scan QR atau transfer ke rekening demo. Untuk demo, klik "Saya Sudah Bayar" untuk simulasi.</p>
+      <div style="margin-top:12px;text-align:center;padding:20px;background:var(--bg2);border-radius:8px;font-size:40px">📲</div>
+    </div>
+    <div class="input-group">
+      <label>Upload Bukti Pembayaran (opsional untuk demo)</label>
+      <input type="file" id="pay-proof" accept="image/*">
+    </div>
+    <div class="warning-box">⚠️ Ini adalah simulasi pembayaran. Di produksi, integrasikan payment gateway resmi dan verifikasi server-side. Jangan anggap pembayaran berhasil sebelum diverifikasi admin.</div>
+  `, () => confirmPayment(order.id), false, 'Saya Sudah Bayar');
+}
+
+function selectPayMethod(el) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function confirmPayment(orderId) {
+  const order = state.orders.find(o => o.id === orderId);
+  if (!order) return;
+  const method = document.querySelector('.pay-method.active')?.dataset.method || 'qris';
+  order.paymentMethod = method;
+  order.status = 'pending_confirmation';
+  order.updatedAt = new Date().toISOString();
+  persistAll();
+  addLog('payment_submitted', `Order ${orderId} payment submitted via ${method}`);
+  closeModal();
+  toast('Bukti pembayaran dikirim. Menunggu konfirmasi admin.', 'success');
+  navigate('orders');
+}
+
+function orderCardHTML(o) {
+  const statusMap = {
+    pending_payment: { label: 'Menunggu Pembayaran', cls: 'status-pending' },
+    pending_confirmation: { label: 'Menunggu Konfirmasi', cls: 'status-confirmed' },
+    processing: { label: 'Diproses', cls: 'status-processing' },
+    completed: { label: 'Selesai', cls: 'status-completed' },
+    cancelled: { label: 'Dibatalkan', cls: 'status-cancelled' },
+    refund: { label: 'Refund', cls: 'status-refund' }
+  };
+  const st = statusMap[o.status] || { label: o.status, cls: '' };
+  return `
+  <div class="glass" style="padding:16px;border-radius:var(--radius);margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+      <div>
+        <div style="font-weight:700">${esc(o.productName)}</div>
+        <div style="font-size:12px;color:var(--text3)">${o.id} · ${formatDate(o.createdAt)}</div>
+      </div>
+      <span class="status-badge ${st.cls}">${st.label}</span>
+    </div>
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-weight:800;color:var(--purple2)">${formatPrice(o.price)}</span>
+      ${o.status === 'pending_payment' ? `<button class="btn btn-primary btn-sm" onclick='showPaymentModal(${JSON.stringify(o).replace(/'/g,"&#39;")})'>Bayar</button>` : ''}
+      ${o.status === 'completed' ? `<span style="font-size:12px;color:var(--green)">✓ Kredensial dikirim via chat</span>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderOrders() {
+  if (!state.session) return;
+  const orders = state.orders.filter(o => o.userId === state.session.id);
+  document.getElementById('orders-list').innerHTML = orders.length
+    ? orders.map(orderCardHTML).join('')
+    : emptyHTML('Belum ada pesanan');
+}
+
+// ---------- ADMIN ----------
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const user = document.getElementById('admin-user').value.trim();
+  const pass = document.getElementById('admin-pass').value;
+  if (user === ADMIN_USER && pass === ADMIN_PASS) {
+    state.adminSession = true;
+    saveLS(LS_ADMIN, true);
+    addLog('admin_login', 'Admin logged in');
+    toast('Login admin berhasil', 'success');
+    navigate('admin');
+  } else {
+    toast('Kredensial admin salah', 'error');
+  }
+}
+
+function adminLogout() {
+  state.adminSession = false;
+  localStorage.removeItem(LS_ADMIN);
+  addLog('admin_logout', 'Admin logged out');
+  toast('Logout admin', 'info');
+  navigate('home');
+}
+
+function toggleAdminSidebar() {
+  document.getElementById('admin-sidebar').classList.toggle('open');
+  document.getElementById('admin-overlay').classList.toggle('hidden');
+}
+
+function adminSection(section) {
+  document.querySelectorAll('.admin-nav-item').forEach(i => {
+    i.classList.toggle('active', i.dataset.section === section);
+  });
+  const titles = {
+    overview: 'Overview', products: 'Kelola Produk', 'add-product': 'Tambah Produk',
+    orders: 'Pesanan', users: 'Pengguna', banners: 'Banner', vouchers: 'Voucher',
+    reviews: 'Ulasan', reports: 'Laporan Penjualan', settings: 'Pengaturan', logs: 'Log Aktivitas'
+  };
+  document.getElementById('admin-title').textContent = titles[section] || section;
+  const content = document.getElementById('admin-content');
+
+  switch (section) {
+    case 'overview': renderAdminOverview(content); break;
+    case 'products': renderAdminProducts(content); break;
+    case 'add-product': renderAdminAddProduct(content); break;
+    case 'orders': renderAdminOrders(content); break;
+    case 'users': renderAdminUsers(content); break;
+    case 'banners': renderAdminBanners(content); break;
+    case 'vouchers': renderAdminVouchers(content); break;
+    case 'reviews': renderAdminReviews(content); break;
+    case 'reports': renderAdminReports(content); break;
+    case 'settings': renderAdminSettings(content); break;
+    case 'logs': renderAdminLogs(content); break;
+  }
+  // Close sidebar on mobile
+  document.getElementById('admin-sidebar').classList.remove('open');
+  document.getElementById('admin-overlay').classList.add('hidden');
+}
+
+function renderAdminOverview(el) {
+  const total = state.products.length;
+  const available = state.products.filter(p => p.status === 'available').length;
+  const sold = state.products.filter(p => p.status === 'sold').length;
+  const revenue = state.orders.filter(o => o.status === 'completed').reduce((s, o) => s + o.price, 0);
+  const bars = [40, 65, 45, 80, 55, 90, 70].map((h, i) => {
+    const days = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+    return `<div class="chart-bar" style="height:${h}%"><span>${days[i]}</span></div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Total Produk</div><div class="value">${total}</div></div>
+      <div class="stat-card"><div class="label">Tersedia</div><div class="value" style="color:var(--green)">${available}</div></div>
+      <div class="stat-card"><div class="label">Terjual</div><div class="value" style="color:var(--orange)">${sold}</div></div>
+      <div class="stat-card"><div class="label">Pengguna</div><div class="value">${state.users.length}</div></div>
+      <div class="stat-card"><div class="label">Pesanan</div><div class="value">${state.orders.length}</div></div>
+      <div class="stat-card"><div class="label">Pendapatan</div><div class="value" style="color:var(--purple2);font-size:18px">${formatPrice(revenue)}</div></div>
+    </div>
+    <h3 style="margin-bottom:12px;font-size:15px">Grafik Penjualan (Simulasi)</h3>
+    <div class="chart-box">${bars}</div>
+    <h3 style="margin-bottom:12px;font-size:15px">Aktivitas Terbaru</h3>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Waktu</th><th>Aksi</th><th>Detail</th><th>User</th></tr></thead>
+        <tbody>
+          ${state.logs.slice(0, 10).map(l => `<tr>
+            <td>${formatDate(l.time)} ${new Date(l.time).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</td>
+            <td>${esc(l.action)}</td><td>${esc(l.detail)}</td><td>${esc(l.user)}</td>
+          </tr>`).join('') || '<tr><td colspan="4">Belum ada aktivitas</td></tr>'}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+async function renderAdminProducts(el) {
+  await resolveProductImages(state.products);
+  el.innerHTML = `
+    <div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="adminSection('add-product')">+ Tambah Produk</button>
+      <input type="text" id="admin-prod-search" placeholder="Cari produk..." oninput="filterAdminProducts(this.value)" style="padding:8px 12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);flex:1;min-width:150px">
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="admin-prod-table">
+        <thead><tr><th>Gambar</th><th>ID</th><th>Nama</th><th>Game</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${state.products.map(p => `
+          <tr data-name="${esc(p.name).toLowerCase()}" data-id="${p.id.toLowerCase()}">
+            <td><img src="${p.mainImageUrl || getPlaceholder(p.category)}" alt=""></td>
+            <td>${p.id}</td>
+            <td>${esc(p.name)}</td>
+            <td>${CATEGORIES[p.category]?.name || p.category}</td>
+            <td>${formatPrice(p.discountPrice||p.price)}</td>
+            <td><span class="badge ${p.status==='available'?'badge-available':'badge-sold'}">${p.status}</span></td>
+            <td style="white-space:nowrap">
+              <button class="btn btn-secondary btn-sm" onclick="editProduct('${p.id}')">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Hapus</button>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function filterAdminProducts(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('#admin-prod-table tbody tr').forEach(tr => {
+    const match = tr.dataset.name.includes(q) || tr.dataset.id.includes(q);
+    tr.style.display = match ? '' : 'none';
+  });
+}
+
+function deleteProduct(id) {
+  showModal('Hapus Produk', `<p>Yakin ingin menghapus produk <strong>${id}</strong>? Tindakan ini tidak dapat dibatalkan.</p>`, () => {
+    state.products = state.products.filter(p => p.id !== id);
+    persistAll();
+    addLog('product_deleted', id);
+    toast('Produk dihapus', 'success');
+    closeModal();
+    adminSection('products');
+  });
+}
+
+function editProduct(id) {
+  state.editingProductId = id;
+  adminSection('add-product');
+}
+
+function renderAdminAddProduct(el) {
+  const p = state.editingProductId ? state.products.find(x => x.id === state.editingProductId) : null;
+  state.pendingImages = [];
+  el.innerHTML = `
+    <form id="product-form" onsubmit="saveProduct(event)">
+      <div class="form-row">
+        <div class="input-group"><label>Nama Akun *</label><input type="text" id="pf-name" required value="${esc(p?.name||'')}"></div>
+        <div class="input-group"><label>Kategori *</label>
+          <select id="pf-cat" required>
+            ${Object.entries(CATEGORIES).map(([k,v]) => `<option value="${k}" ${p?.category===k?'selected':''}>${v.name}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>Harga (Rp) *</label><input type="number" id="pf-price" required min="0" value="${p?.price||''}"></div>
+        <div class="input-group"><label>Diskon (%)</label><input type="number" id="pf-discount" min="0" max="99" value="${p?.discount||0}"></div>
+      </div>
+      <div class="input-group"><label>Deskripsi</label><textarea id="pf-desc">${esc(p?.description||'')}</textarea></div>
+      <div class="form-row">
+        <div class="input-group"><label>Level / AR</label><input type="number" id="pf-level" value="${p?.level||0}"></div>
+        <div class="input-group"><label>Rank</label><input type="text" id="pf-rank" value="${esc(p?.rank||'')}"></div>
+      </div>
+      <div class="input-group"><label>Spesifikasi (JSON atau key:value per baris)</label>
+        <textarea id="pf-specs" placeholder="skins: 100&#10;heroes: 80">${p?.specs ? Object.entries(p.specs).map(([k,v])=>k+': '+v).join('\n') : ''}</textarea>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>Status</label>
+          <select id="pf-status"><option value="available" ${p?.status!=='sold'?'selected':''}>Tersedia</option><option value="sold" ${p?.status==='sold'?'selected':''}>Terjual</option></select>
+        </div>
+        <div class="input-group"><label>Label</label>
+          <select id="pf-label"><option value="">Tidak ada</option><option value="new" ${p?.label==='new'?'selected':''}>NEW</option><option value="hot" ${p?.label==='hot'?'selected':''}>HOT</option></select>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Foto Produk (bisa banyak)</label>
+        <div class="upload-area" id="upload-area" onclick="document.getElementById('pf-images').click()">
+          <div class="icon">📷</div>
+          <p>Klik atau drag & drop gambar</p>
+          <p style="font-size:12px;color:var(--text3)">JPG, PNG, WebP · Max 5MB</p>
+        </div>
+        <input type="file" id="pf-images" accept="image/*" multiple style="display:none" onchange="handleImageSelect(event)">
+        <div class="upload-preview" id="upload-preview"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button type="submit" class="btn btn-primary">${p ? 'Update Produk' : 'Simpan Produk'}</button>
+        ${p ? `<button type="button" class="btn btn-secondary" onclick="state.editingProductId=null;adminSection('add-product')">Batal Edit</button>` : ''}
+      </div>
+    </form>`;
+
+  // Drag and drop
+  const area = document.getElementById('upload-area');
+  area.addEventListener('dragover', e => { e.preventDefault(); area.classList.add('dragover'); });
+  area.addEventListener('dragleave', () => area.classList.remove('dragover'));
+  area.addEventListener('drop', e => {
+    e.preventDefault();
+    area.classList.remove('dragover');
+    handleImageFiles(e.dataTransfer.files);
+  });
+}
+
+function handleImageSelect(e) {
+  handleImageFiles(e.target.files);
+}
+
+function handleImageFiles(files) {
+  Array.from(files).forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    if (file.size > 5 * 1024 * 1024) { toast('File terlalu besar (max 5MB)', 'error'); return; }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const id = 'IMG' + Date.now() + Math.random().toString(36).slice(2, 6);
+      state.pendingImages.push({ id, dataUrl: ev.target.result, file });
+      renderUploadPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderUploadPreview() {
+  document.getElementById('upload-preview').innerHTML = state.pendingImages.map((img, i) => `
+    <div class="item">
+      <img src="${img.dataUrl}" alt="">
+      <button class="remove" onclick="removePendingImage(${i})">×</button>
+    </div>`).join('');
+}
+
+function removePendingImage(i) {
+  state.pendingImages.splice(i, 1);
+  renderUploadPreview();
+}
+
+async function saveProduct(e) {
+  e.preventDefault();
+  const name = document.getElementById('pf-name').value.trim();
+  const cat = document.getElementById('pf-cat').value;
+  const price = parseInt(document.getElementById('pf-price').value) || 0;
+  const discount = parseInt(document.getElementById('pf-discount').value) || 0;
+  const desc = document.getElementById('pf-desc').value.trim();
+  const level = parseInt(document.getElementById('pf-level').value) || 0;
+  const rank = document.getElementById('pf-rank').value.trim();
+  const status = document.getElementById('pf-status').value;
+  const label = document.getElementById('pf-label').value;
+
+  // Parse specs
+  const specsRaw = document.getElementById('pf-specs').value.trim();
+  const specs = {};
+  if (specsRaw) {
+    specsRaw.split('\n').forEach(line => {
+      const [k, ...rest] = line.split(':');
+      if (k && rest.length) specs[k.trim()] = rest.join(':').trim();
+    });
+  }
+
+  // Save images to IndexedDB
+  const imageIds = [];
+  for (const img of state.pendingImages) {
+    try {
+      // Convert dataUrl to blob
+      const res = await fetch(img.dataUrl);
+      const blob = await res.blob();
+      await saveImage(img.id, blob);
+      imageIds.push(img.id);
+    } catch (err) {
+      console.warn('Image save failed', err);
+    }
+  }
+
+  if (state.editingProductId) {
+    const p = state.products.find(x => x.id === state.editingProductId);
+    if (p) {
+      p.name = name; p.category = cat; p.price = price;
+      p.discount = discount;
+      p.discountPrice = discount ? Math.round(price * (1 - discount / 100)) : null;
+      p.description = desc; p.level = level; p.rank = rank;
+      p.specs = specs; p.status = status; p.label = label;
+      if (imageIds.length) {
+        p.images = [...(p.images || []), ...imageIds];
+        p.mainImage = imageIds[0];
+        p.mainImageUrl = null; // force reload
+      }
+      p.updatedAt = new Date().toISOString();
+      addLog('product_updated', p.id);
+      toast('Produk diperbarui', 'success');
+    }
+    state.editingProductId = null;
+  } else {
+    const id = 'XEN' + Date.now().toString().slice(-8);
+    const product = {
+      id, name, category: cat, price,
+      discount, discountPrice: discount ? Math.round(price * (1 - discount / 100)) : null,
+      description: desc || `Akun ${CATEGORIES[cat]?.name} premium.`,
+      level, rank, specs, status, label,
+      images: imageIds, mainImage: imageIds[0] || null, mainImageUrl: null,
+      seller: 'XenonOfficial', sellerVerified: true,
+      createdAt: new Date().toISOString(), views: 0, favorites: 0
+    };
+    state.products.unshift(product);
+    addLog('product_created', id);
+    toast('Produk berhasil ditambahkan!', 'success');
+  }
+  persistAll();
+  state.pendingImages = [];
+  adminSection('products');
+}
+
+function renderAdminOrders(el) {
+  const statusMap = {
+    pending_payment: 'Menunggu Bayar', pending_confirmation: 'Menunggu Konfirmasi',
+    processing: 'Diproses', completed: 'Selesai', cancelled: 'Dibatalkan', refund: 'Refund'
+  };
+  el.innerHTML = `
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>Produk</th><th>Pembeli</th><th>Harga</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${state.orders.map(o => `
+          <tr>
+            <td>${o.id}</td>
+            <td>${esc(o.productName)}</td>
+            <td>${esc(o.username)}</td>
+            <td>${formatPrice(o.price)}</td>
+            <td>
+              <select onchange="updateOrderStatus('${o.id}', this.value)" style="padding:4px 8px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-size:12px">
+                ${Object.entries(statusMap).map(([k,v]) => `<option value="${k}" ${o.status===k?'selected':''}>${v}</option>`).join('')}
+              </select>
+            </td>
+            <td>${formatDate(o.createdAt)}</td>
+            <td>
+              ${o.status === 'pending_confirmation' ? `<button class="btn btn-success btn-sm" onclick="updateOrderStatus('${o.id}','processing')">Proses</button>` : ''}
+              ${o.status === 'processing' ? `<button class="btn btn-success btn-sm" onclick="completeOrder('${o.id}')">Selesai</button>` : ''}
+            </td>
+          </tr>`).join('') || '<tr><td colspan="7">Belum ada pesanan</td></tr>'}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function updateOrderStatus(id, status) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  o.status = status;
+  o.updatedAt = new Date().toISOString();
+  if (status === 'completed') {
+    const p = state.products.find(x => x.id === o.productId);
+    if (p) p.status = 'sold';
+  }
+  persistAll();
+  addLog('order_status', `${id} → ${status}`);
+  toast('Status pesanan diperbarui', 'success');
+  adminSection('orders');
+}
+
+function completeOrder(id) {
+  updateOrderStatus(id, 'completed');
+  toast('Pesanan selesai. Kredensial dapat dikirim via chat.', 'success');
+}
+
+function renderAdminUsers(el) {
+  el.innerHTML = `
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>Username</th><th>Nama</th><th>Terdaftar</th></tr></thead>
+        <tbody>
+          ${state.users.map(u => `<tr>
+            <td>${u.id}</td><td>${esc(u.username)}</td><td>${esc(u.name)}</td><td>${formatDate(u.createdAt)}</td>
+          </tr>`).join('') || '<tr><td colspan="4">Belum ada pengguna</td></tr>'}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderAdminBanners(el) {
+  el.innerHTML = `
+    <p style="color:var(--text3);margin-bottom:16px">Kelola banner promosi homepage. (Demo: banner menggunakan hero default)</p>
+    <div class="input-group"><label>Teks Banner</label><input type="text" id="banner-text" value="Akun Game Premium Terpercaya"></div>
+    <button class="btn btn-primary" onclick="toast('Banner disimpan (demo)','success')">Simpan Banner</button>`;
+}
+
+function renderAdminVouchers(el) {
+  el.innerHTML = `
+    <div style="margin-bottom:16px">
+      <button class="btn btn-primary btn-sm" onclick="addVoucher()">+ Tambah Voucher</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Kode</th><th>Diskon</th><th>Min. Belanja</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${state.vouchers.map(v => `<tr>
+            <td><strong>${v.code}</strong></td>
+            <td>${v.discount}${v.type==='percent'?'%':' Rp'}</td>
+            <td>${formatPrice(v.minPurchase||0)}</td>
+            <td>${v.active?'Aktif':'Nonaktif'}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="removeVoucher('${v.id}')">Hapus</button></td>
+          </tr>`).join('') || '<tr><td colspan="5">Belum ada voucher</td></tr>'}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function addVoucher() {
+  const code = prompt('Kode voucher:');
+  if (!code) return;
+  const disc = parseInt(prompt('Diskon %:', '10')) || 10;
+  state.vouchers.push({ id: 'V' + Date.now(), code: code.toUpperCase(), discount: disc, type: 'percent', active: true, minPurchase: 0 });
+  persistAll();
+  toast('Voucher ditambahkan', 'success');
+  adminSection('vouchers');
+}
+
+function removeVoucher(id) {
+  state.vouchers = state.vouchers.filter(v => v.id !== id);
+  persistAll();
+  adminSection('vouchers');
+}
+
+function renderAdminReviews(el) {
+  el.innerHTML = `
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Produk</th><th>User</th><th>Rating</th><th>Komentar</th></tr></thead>
+        <tbody>
+          ${state.reviews.map(r => `<tr>
+            <td>${esc(r.productId)}</td><td>${esc(r.username)}</td>
+            <td>${'⭐'.repeat(r.rating)}</td><td>${esc(r.comment)}</td>
+          </tr>`).join('') || '<tr><td colspan="4">Belum ada ulasan</td></tr>'}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderAdminReports(el) {
+  const completed = state.orders.filter(o => o.status === 'completed');
+  const revenue = completed.reduce((s, o) => s + o.price, 0);
+  const byCat = {};
+  completed.forEach(o => { byCat[o.productCategory] = (byCat[o.productCategory] || 0) + o.price; });
+  el.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Total Transaksi Selesai</div><div class="value">${completed.length}</div></div>
+      <div class="stat-card"><div class="label">Total Pendapatan</div><div class="value" style="font-size:18px;color:var(--purple2)">${formatPrice(revenue)}</div></div>
+    </div>
+    <h3 style="margin:16px 0 12px;font-size:15px">Pendapatan per Kategori</h3>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Kategori</th><th>Pendapatan</th></tr></thead>
+        <tbody>
+          ${Object.entries(byCat).map(([k,v]) => `<tr><td>${CATEGORIES[k]?.name||k}</td><td>${formatPrice(v)}</td></tr>`).join('') || '<tr><td colspan="2">Belum ada data</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+    <button class="btn btn-secondary" style="margin-top:16px" onclick="exportCSV()">📥 Export Laporan CSV</button>`;
+}
+
+function renderAdminSettings(el) {
+  el.innerHTML = `
+    <div class="glass" style="padding:24px;border-radius:var(--radius);max-width:480px">
+      <div class="input-group"><label>Nama Toko</label><input type="text" id="set-store" value="${esc(state.settings.storeName)}"></div>
+      <div class="input-group"><label>Nomor WhatsApp</label><input type="text" id="set-wa" value="${esc(state.settings.whatsapp)}"></div>
+      <div class="input-group"><label>Deskripsi Toko</label><textarea id="set-desc">${esc(state.settings.description)}</textarea></div>
+      <button class="btn btn-primary" onclick="saveSettings()">Simpan Pengaturan</button>
+      <hr style="border-color:var(--border);margin:24px 0">
+      <h4 style="margin-bottom:12px">Data Management</h4>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-secondary btn-sm" onclick="backupData()">Backup Data</button>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('restore-file').click()">Restore Data</button>
+        <input type="file" id="restore-file" accept=".json" style="display:none" onchange="restoreData(event)">
+        <button class="btn btn-danger btn-sm" onclick="resetDemoData()">Reset Demo Data</button>
+      </div>
+    </div>`;
+}
+
+function saveSettings() {
+  state.settings.storeName = document.getElementById('set-store').value;
+  state.settings.whatsapp = document.getElementById('set-wa').value;
+  state.settings.description = document.getElementById('set-desc').value;
+  persistAll();
+  toast('Pengaturan disimpan', 'success');
+}
+
+function renderAdminLogs(el) {
+  el.innerHTML = `
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Waktu</th><th>Aksi</th><th>Detail</th><th>User</th></tr></thead>
+        <tbody>
+          ${state.logs.map(l => `<tr>
+            <td>${new Date(l.time).toLocaleString('id-ID')}</td>
+            <td>${esc(l.action)}</td><td>${esc(l.detail)}</td><td>${esc(l.user)}</td>
+          </tr>`).join('') || '<tr><td colspan="4">Kosong</td></tr>'}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+// ---------- BACKUP / EXPORT ----------
+function backupData() {
+  const data = {
+    products: state.products,
+    users: state.users.map(u => ({ ...u, password: undefined })), // don't export passwords
+    orders: state.orders,
+    wishlist: state.wishlist,
+    reviews: state.reviews,
+    settings: state.settings,
+    vouchers: state.vouchers,
+    exportedAt: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `xenon-backup-${Date.now()}.json`;
+  a.click();
+  toast('Backup diunduh', 'success');
+}
+
+function restoreData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.products) state.products = data.products;
+      if (data.orders) state.orders = data.orders;
+      if (data.settings) state.settings = data.settings;
+      if (data.vouchers) state.vouchers = data.vouchers;
+      if (data.wishlist) state.wishlist = data.wishlist;
+      persistAll();
+      toast('Data berhasil di-restore', 'success');
+      adminSection('overview');
+    } catch (err) {
+      toast('File backup tidak valid', 'error');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetDemoData() {
+  showModal('Reset Data', '<p>Hapus semua data dan kembalikan ke data demo awal?</p>', () => {
+    localStorage.removeItem(LS_PRODUCTS);
+    localStorage.removeItem(LS_ORDERS);
+    localStorage.removeItem(LS_USERS);
+    localStorage.removeItem(LS_WISHLIST);
+    localStorage.removeItem(LS_REVIEWS);
+    localStorage.removeItem(LS_LOGS);
+    state.products = generateSampleProducts();
+    state.orders = [];
+    state.users = [];
+    state.wishlist = [];
+    state.reviews = [];
+    state.logs = [];
+    persistAll();
+    toast('Data direset ke demo', 'success');
+    closeModal();
+    adminSection('overview');
+  });
+}
+
+function exportCSV() {
+  const rows = [['ID', 'Nama', 'Kategori', 'Harga', 'Status', 'Rank', 'Tanggal']];
+  state.products.forEach(p => {
+    rows.push([p.id, p.name, p.category, p.discountPrice || p.price, p.status, p.rank || '', p.createdAt]);
+  });
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `xenon-products-${Date.now()}.csv`;
+  a.click();
+  toast('CSV diekspor', 'success');
+}
+
+// ---------- MODAL ----------
+function showModal(title, bodyHTML, onConfirm, large = false, confirmText = 'Konfirmasi') {
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal ${large?'modal-lg':''}">
+        <div class="modal-header">
+          <h2>${title}</h2>
+          <button class="modal-close" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body">${bodyHTML}</div>
+        ${onConfirm ? `<div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+          <button class="btn btn-primary" id="modal-confirm-btn">${confirmText}</button>
+        </div>` : ''}
+      </div>
+    </div>`;
+  if (onConfirm) {
+    document.getElementById('modal-confirm-btn').onclick = onConfirm;
+  }
+}
+
+function closeModal() {
+  document.getElementById('modal-root').innerHTML = '';
+}
+
+// ---------- WHATSAPP ----------
+function openWhatsApp(msg = 'Halo Admin XENON MARKET') {
+  const wa = (state.settings.whatsapp || '6281200000000').replace(/\D/g, '');
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ---------- BACK TO TOP ----------
+window.addEventListener('scroll', () => {
+  document.getElementById('back-to-top').classList.toggle('show', window.scrollY > 400);
+});
+
+// ---------- INIT ----------
+async function init() {
+  initTheme();
+  try { await openDB(); } catch(e) { console.warn('IndexedDB unavailable', e); }
+  initSampleData();
+  updateNavUser();
+
+  // Hide loading
+  setTimeout(() => {
+    document.getElementById('loading-screen').style.opacity = '0';
+    document.getElementById('loading-screen').style.transition = '0.4s';
+    setTimeout(() => {
+      document.getElementById('loading-screen').style.display = 'none';
+    }, 400);
+  }, 600);
+
+  // Route from hash
+  const hash = location.hash.slice(1);
+  if (hash.startsWith('detail/')) {
+    navigate('detail', { id: hash.split('/')[1] });
+  } else if (hash === 'admin') {
+    navigate('admin');
+  } else {
+    navigate('home');
+  }
+}
+
+init();
+</script>
+</body>
+</html>
